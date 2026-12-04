@@ -2,10 +2,10 @@
 
 ## Commands
 
-- Test: `uv run --no-project python -E -S -B -m unittest discover -s tests`
-- Hygiene: `uv run --no-project python -E -S -B tools/hygiene.py`
+- Test: `uv run --no-project --python '>=3.11' python -E -S -B -m unittest discover -s tests`
+- Hygiene: `uv run --no-project --python '>=3.11' python -E -S -B tools/hygiene.py`
 
-Python 3.10 or newer, standard library only. Run Python with `-B`. Without `uv`, `python3 -B -m unittest discover -s tests` runs the tests too. Before a release, run the tests on Python 3.10 as well.
+Python 3.11 or newer, standard library only. Run Python with `-B`. Without `uv`, `python3 -B -m unittest discover -s tests` runs the tests too. Before a release, run the tests on Python 3.11 as well.
 
 ## Hygiene
 

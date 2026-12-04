@@ -1,5 +1,11 @@
 # Changelog
 
+## 9.1.1 - 2026-12-04
+
+### Changed
+
+- The repository's own tools need Python 3.11 or newer, and the Test and Hygiene commands ask uv for it.
+
 ## 9.1.0 - 2026-12-04
 
 ### Added
@@ -7,7 +13,7 @@
 - `mpa-cryptography` (security): post-quantum migration and TLS changes, current to FIPS 203, 204, and 205, OpenSSL 4.1.1, OpenSSH 10.6 (portable 10.6p2), and Chrome Root Program Policy 1.8. It holds what to use, the six migration actions of the NSA in their order, hybrid key exchange in TLS and SSH with the settings that remove it without an error, certificate chains with authority keys on P-256, and the fixed-size fields that larger keys and signatures break.
 - `mpa-github-actions` (infra): how GitHub Actions behaves now, current to runner 2.338.2 and `actions/checkout` v7.0.1: blocked and held runs, runner images, the cache, token, retention, and OIDC rules, workflow dependency lockfiles, and newer workflow syntax.
 - `mpa-agent-instructions`: what to leave out of an instruction file, which is text that repeats the code and rules that a tool can enforce; naming a technique by its established name; and what a comparison with few runs can show.
-- `mpa-web-frontend`: checks for feedback delay, optimistic updates, the degraded page, flashing content, and plain HTTP URLs. `mpa-seo`: wording of links and headings, final HTTPS URLs, and content that loads only on a click or scroll. `mpa-review`: tests that pass without asserting, and deadlock, liveness, and linearizability checks for concurrent code. `mpa-secure-coding`: an authorization check that has nothing to check.
+- `mpa-web-frontend`: checks for the delay before the page responds to input, optimistic updates, the degraded page, flashing content, and plain HTTP URLs. `mpa-seo`: wording of links and headings, final HTTPS URLs, and content that loads only on a click or scroll. `mpa-review`: tests that pass without asserting, and deadlock, liveness, and linearizability checks for concurrent code. `mpa-secure-coding`: an authorization check that has nothing to check.
 - Stack skill entries: post-quantum key exchange and the settings that turn it off in Go, Python, Node.js, PHP, rustls, nginx, and Apache HTTP Server; `fs.mkstemp()` in Node.js 26.14.0; Laravel for Rust in `mpa-rust` and Laravel for Go in `mpa-go`, each with its upgrade order, and in `mpa-php` the `laravel` command that the three frameworks share; the component order of a cluster upgrade in `mpa-kubernetes`; render hooks, template selection, `strings.Truncate`, and `images.Meta` in Hugo v0.171.
 - `docs/runtimes.md` names the Codex setting for the skill listing budget and the Claude Code commands that report what each skill costs and which instructions are stale.
 - Tests run the setup and update commands of `README.md` in a temporary project, and compare each coverage line with this changelog and with the catalogue.

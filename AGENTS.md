@@ -19,12 +19,12 @@ The templates and skills of the Master Prompt Agreement, the tests on those text
 
 ## Commands
 
-- Test: `uv run --no-project python -E -S -B -m unittest discover -s tests`
-- Hygiene: `uv run --no-project python -E -S -B tools/hygiene.py`
+- Test: `uv run --no-project --python '>=3.11' python -E -S -B -m unittest discover -s tests`
+- Hygiene: `uv run --no-project --python '>=3.11' python -E -S -B tools/hygiene.py`
 
 ## Constraints
 
-- Python 3.10 or newer, standard library only. Run Python with `-B`.
+- Python 3.11 or newer, standard library only. Run Python with `-B`.
 - Product files hold no project-specific facts, local paths, credentials, or personal data.
 - Product files hold original text only; outside sources contribute general methods and facts, not wording or structure. The order that a publisher prescribes for a procedure is a fact and is kept.
 - Documentation, comments, and test names are in the present tense and describe what the software does. `CONTRIBUTING.md` covers commit messages.
