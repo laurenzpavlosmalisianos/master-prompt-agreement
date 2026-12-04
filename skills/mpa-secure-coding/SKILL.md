@@ -16,7 +16,7 @@ Name the trust boundaries the change touches (input source, privilege, reachable
 
 - An OIDC ID token is not an API bearer token, and an access token is not proof of user identity. Validate signature, issuer, audience, and expiry, plus `nonce` on ID tokens.
 - Where a one-time link carries a reset, login, or invite token, serve its landing page with `Referrer-Policy: no-referrer` and no third-party scripts, and redirect to a URL without the token once it is read.
-- A validation layer that returns success without an authorization check is a bypass. Authorization runs first and fails closed, including when the check throws, times out, or lacks configuration.
+- A validation layer that returns success without an authorization check is a bypass. Authorization runs first and fails closed, including when the check throws, times out, lacks configuration, or has nothing to check: `all()` over an empty list of rules is true.
 - Enforce authorization inside the service itself rather than trusting upstream gateway or proxy headers alone.
 
 ## Requests, responses, and secrets

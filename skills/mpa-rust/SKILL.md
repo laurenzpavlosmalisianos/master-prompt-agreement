@@ -5,7 +5,7 @@ description: "Rust and Cargo release changes through Rust 1.100 and checks that 
 
 # Rust
 
-Current to Rust 1.100.1 and Cargo 1.100, checked 2026-11-27. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://doc.rust-lang.org/stable/releases.html, https://doc.rust-lang.org/cargo/CHANGELOG.html) before relying on this file.
+Current to Rust 1.100.1 and Cargo 1.100. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://doc.rust-lang.org/stable/releases.html, https://doc.rust-lang.org/cargo/CHANGELOG.html) before relying on this file.
 
 ## Cargo
 
@@ -18,6 +18,11 @@ Current to Rust 1.100.1 and Cargo 1.100, checked 2026-11-27. The entries are the
 
 - 1.100 stabilizes the never type: `Infallible` is an alias of `!`, and the fallback for a diverging expression is `!` on every edition, which can change what is inferred. Closures capture variables used in `if let` more precisely, which can bring new errors, and `box` patterns no longer parse. In 1.100.0 some types are not seen as implementing `Iterator`; 1.100.1 fixes it.
 - 1.99.0 miscompiles FFI functions that return `bool` on x86_64; 1.99.1 fixes it.
+
+## Crates
+
+- rustls 0.23 has the post-quantum hybrid key exchange `X25519MLKEM768` only in its default `aws-lc-rs` provider. A build that selects the `ring` provider keeps X25519 and the NIST curves and has no post-quantum key exchange, without an error.
+- Laravel for Rust (also written Laravel Rust) is the `laravel-rust` crate, a beta that needs Rust 1.99: a release before 1.0 can break APIs and configuration. Do not write its API from memory of Laravel for PHP, of another Rust framework, or of an earlier release. Read the guides that the crate bundles for the locked version: the application's `writing-laravel-rust-apps` skill gives the command that prints their directory, and `documentation.md` there is the index. Upgrade in the order of the application's `upgrading-laravel-rust` skill: note the resolved version (`cargo pkgid laravel-rust`); raise the crate with `cargo update -p laravel-rust`, after changing the requirement in `Cargo.toml` and keeping its `features` where the step crosses a 0.x minor; read `docs/upgrade.md` of the new version in full; apply every section newer than the old version, oldest first; then run `cargo fmt`, `cargo clippy --all-targets`, `cargo test`, and `cargo run -- route:list`.
 
 ## Unsafe code
 

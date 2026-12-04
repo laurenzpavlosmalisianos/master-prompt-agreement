@@ -26,14 +26,13 @@ The templates and skills of the Master Prompt Agreement, the tests on those text
 
 - Python 3.10 or newer, standard library only. Run Python with `-B`.
 - Product files hold no project-specific facts, local paths, credentials, or personal data.
-- Product files hold original text only; outside sources contribute general methods and facts, not wording or structure.
+- Product files hold original text only; outside sources contribute general methods and facts, not wording or structure. The order that a publisher prescribes for a procedure is a fact and is kept.
 - Documentation, comments, and test names are in the present tense and describe what the software does. `CONTRIBUTING.md` covers commit messages.
 - Links appear only in `docs/runtimes.md` (official runtime documentation) and in the coverage line of a stack skill (that stack's official release notes).
 - Working notes, task lists, and logs stay outside the repository.
-- `README.md` and the block in this file repeat `templates/block.md`. After a change to that file, replace both copies with it.
 - Guidance measured on a single model or vendor stays out of `templates/block.md` and is hedged ("some models") in skills.
-- A stack skill's coverage line states what was checked and when: a version moves only after that product's release notes were read again, and the date moves only on a day on which the newest release of each product on the line (stable, and mainline where named) was read from the product's official release page or tag list. A page that cannot be read leaves the date unchanged.
+- A stack skill's coverage line names the versions it is current to and the official release notes. A version moves only after that product's release notes were read again, up to the newest release (stable, and mainline where named) on its official release page or tag list; a page that cannot be read leaves it unchanged.
 - A stack entry names the first released version that contains the change; where release notes disagree, the tagged artifact decides.
-- Tests cap `templates/block.md`, `templates/AGENTS.template.md`, each description, and each skill file; a cap rises only together with the content that needs it.
-- `tools/hygiene.py` matches line patterns in this repository's files and commit messages. It holds no link list and no handling for deliberate evasion.
-- `tools/hygiene.py` and the tests hold generic patterns and reserved example values only; a sample that the scanner reports is assembled from parts, so that the scanner passes its own source.
+- A skill names versions, not dates: what holds now is stated in the present tense for the versions on the coverage line, and an announcement, a deadline, or a schedule becomes the rule to follow today or stays out.
+- A size cap in the tests rises only together with the content that needs it.
+- `tools/hygiene.py` and the tests hold generic patterns and reserved example values only; the scanner holds no link list and no handling for deliberate evasion.

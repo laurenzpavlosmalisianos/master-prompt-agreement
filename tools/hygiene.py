@@ -28,7 +28,8 @@ RULES = (
                          r"|(?:[\w-]+\.)+(?:test|example|invalid))(?!\.?[\w-]))"
                          r"(?:localhost\b|(?:[\w-]+\.)+[a-z]{2,})", re.I)),
     ("secret", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----|\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")),
-    ("secret", re.compile(r"\bgh[pousr]_[0-9A-Za-z]{30,}|\bgithub_pat_\w{20,}|\bglpat-[\w-]{20,}")),
+    # After the gh prefix come letters and digits, or an app ID, an underscore, and a signed token.
+    ("secret", re.compile(r"\bgh[pousr]_[\w-]{30,}|\bgithub_pat_\w{20,}|\bglpat-[\w-]{20,}")),
     ("secret", re.compile(r"\bsk-[0-9A-Za-z_-]{20,}|\bxox[abprs]-[0-9A-Za-z-]{10,}|\bAIza[\w-]{35}")),
     ("secret", re.compile(r"\b[sr]k_live_[0-9A-Za-z]{16,}|\bnpm_[0-9A-Za-z]{36}\b|\bpypi-AgE[\w-]{50,}")),
 )

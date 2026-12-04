@@ -32,8 +32,8 @@ The managed block is project-level text. The tool's own system instructions outr
 
 Tools with native skill support load each skill's `name` and `description` at session startup and read the full `SKILL.md` body on demand when a task matches. The format is the [Agent Skills](https://agentskills.io) format. Because the descriptions load in every session, copy only the skills the repository uses.
 
-- **Codex** by default limits the startup skill listing to 2% of the model's context window, or 8,000 characters when the window size is unknown. Over the budget it shortens descriptions first and can leave skills out with a warning.
-- **Claude Code** sets the startup skill listing budget at 1% of the model's context window. Over the budget, every skill name stays listed and descriptions are dropped, starting with the least-invoked skills.
+- **Codex** by default limits the startup skill listing to 2% of the model's context window, or 8,000 characters when the window size is unknown. Over the budget it shortens descriptions first and can leave skills out with a warning. `skills.max_context_tokens` sets another budget, up to 10,000 tokens. See [skills in Codex](https://learn.chatgpt.com/docs/build-skills).
+- **Claude Code** sets the startup skill listing budget at 1% of the model's context window. Over the budget, every skill name stays listed and descriptions are dropped, starting with the least-invoked skills. `/doctor` estimates what the listing costs, and from version 2.1.252 `/skill-doctor` shows what each skill costs and how often it is used. See [skills](https://code.claude.com/docs/en/skills).
 - Each installed skill adds its `name` and `description` to that listing, and skills without the `mpa-` prefix share the same budget.
 - Copies in both `.claude/skills/` and `.agents/skills/` serve a team that uses both kinds of tool. A tool that scans both directories lists every skill twice at startup.
 
@@ -108,6 +108,8 @@ What to look at, by hand or by handing this list to an agent:
 - **Gemini CLI:** `context.fileName` in `.gemini/settings.json` (or user-level settings) lists `AGENTS.md`.
 - **A tool that reads the nearest file:** an `AGENTS.md` in a subdirectory replaces the root file there, and the working agreement with it.
 - **Skills:** each installed `mpa-*` directory holds only `SKILL.md` and matches the checkout's directory (`diff -r` per installed `mpa-*` directory against `$mpa/skills/<name>`). The `name` and `description` lines of all skills in a folder stay within the listing budget above. The skills sit in one of `.agents/skills/` and `.claude/skills/`, or in both on purpose with matching skill sets.
+
+For files that load but have gone stale, Claude Code from version 2.1.283 has `/doctor prompt-audit`. It reports instructions that name files or commands that do not exist and instruction files that contradict each other, across `CLAUDE.md`, `AGENTS.md`, and the skills under `.claude/`, and it proposes edits without applying them.
 
 ## Cloud and pull request sessions
 

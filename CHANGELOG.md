@@ -1,5 +1,37 @@
 # Changelog
 
+## 9.1.0 - 2026-12-04
+
+### Added
+
+- `mpa-cryptography` (security): post-quantum migration and TLS changes, current to FIPS 203, 204, and 205, OpenSSL 4.1.1, OpenSSH 10.6 (portable 10.6p2), and Chrome Root Program Policy 1.8. It holds what to use, the six migration actions of the NSA in their order, hybrid key exchange in TLS and SSH with the settings that remove it without an error, certificate chains with authority keys on P-256, and the fixed-size fields that larger keys and signatures break.
+- `mpa-github-actions` (infra): how GitHub Actions behaves now, current to runner 2.338.2 and `actions/checkout` v7.0.1: blocked and held runs, runner images, the cache, token, retention, and OIDC rules, workflow dependency lockfiles, and newer workflow syntax.
+- `mpa-agent-instructions`: what to leave out of an instruction file, which is text that repeats the code and rules that a tool can enforce; naming a technique by its established name; and what a comparison with few runs can show.
+- `mpa-web-frontend`: checks for feedback delay, optimistic updates, the degraded page, flashing content, and plain HTTP URLs. `mpa-seo`: wording of links and headings, final HTTPS URLs, and content that loads only on a click or scroll. `mpa-review`: tests that pass without asserting, and deadlock, liveness, and linearizability checks for concurrent code. `mpa-secure-coding`: an authorization check that has nothing to check.
+- Stack skill entries: post-quantum key exchange and the settings that turn it off in Go, Python, Node.js, PHP, rustls, nginx, and Apache HTTP Server; `fs.mkstemp()` in Node.js 26.14.0; Laravel for Rust in `mpa-rust` and Laravel for Go in `mpa-go`, each with its upgrade order, and in `mpa-php` the `laravel` command that the three frameworks share; the component order of a cluster upgrade in `mpa-kubernetes`; render hooks, template selection, `strings.Truncate`, and `images.Meta` in Hugo v0.171.
+- `docs/runtimes.md` names the Codex setting for the skill listing budget and the Claude Code commands that report what each skill costs and which instructions are stale.
+- Tests run the setup and update commands of `README.md` in a temporary project, and compare each coverage line with this changelog and with the catalogue.
+
+### Changed
+
+- Skills name versions, not dates. A coverage line holds the versions and the addresses of the release notes without a check date, and an entry names the version that contains a change or states the rule as it holds now: the release to require, the supported branches, the behaviour of a hosted service.
+- The stack skills cover Node.js 26.14.0, Laravel 13.45.0, Hugo v0.171.0, Terraform 1.17.3, and OpenTofu 1.13.11. The other versions on the coverage lines are unchanged.
+- The catalogue marks a stack skill by the words "release changes" in its row.
+- Tests cap a skill file at 15,000 bytes, which stays under the 5,000 tokens that the Agent Skills format recommends for a body that loads on demand. The caps on the block, the template, and the descriptions, which load in every session, are unchanged.
+- `mpa-ci-pipeline` no longer holds the workflow dependency lockfile entry, which is in `mpa-github-actions`.
+- `mpa-apache-httpd` names `SSLCertificateFile` and `SSLOpenSSLConfCmd` among the directives a host sets.
+
+### Fixed
+
+- `tools/hygiene.py` reports a GitHub installation token in the format of an app ID and a signed token.
+
+### Security
+
+- `mpa-php`: Laravel 13.45.0 makes `TrustProxies` with `*` trust only the connecting address again, and its `dimensions` rule no longer passes an SVG upload unmeasured.
+- `mpa-hugo`: v0.171.0 stops publishing a resource that has a role in its file name for every role.
+- `mpa-infrastructure-as-code`: OpenTofu 1.13.11 and 1.12.13 check the bastion of an `ssh` connection against `bastion_host_key`.
+- `mpa-cryptography`: the OpenSSL releases to require are 4.1.1, 4.0.4, and 3.5.10, and OpenSSH portable 10.6p2 closes a password authentication bypass on Linux with musl libc and PAM off.
+
 ## 9.0.1 - 2026-11-28
 
 ### Fixed

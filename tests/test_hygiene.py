@@ -22,13 +22,14 @@ HOME_PATH = "/ho" + "me/name/project"
 # An address under .alt, which RFC 9476 keeps out of the DNS.
 MAIL = "name@" + "host.alt"
 SCISSORS = "# " + "-" * 24 + " >8 " + "-" * 24 + "\n"
-# One row per pattern: (rule, a line that is reported, a line that passes).
+# Rows of (rule, a line that is reported, a line that passes), at least one per pattern.
 CASES = (
     ("local", "host 10.1." + "2.3", "host 192.0." + "2.1 and 127.0.0.1, version 1.2." + "3.4"),
     ("local", HOME_PATH, "the C:" + "\\UsersGuide file"),
     ("local", MAIL, "name@" + "example.com and name@" + "host.test"),
     ("secret", "-----BEGIN RSA PRIVATE" + " KEY-----", "-----BEGIN PGP PUBLIC KEY BLOCK-----"),
     ("secret", "github" + "_pat_" + "a" * 30, "github" + "_pat_" + "a" * 5),
+    ("secret", "gh" + "s_123456_eyJ" + "a" * 30 + ".eyJ", "gh" + "s_123456_eyJ"),
     ("secret", "xox" + "b-123456789012", "xox" + "b-123"),
     ("secret", "sk_" + "live_" + "a1" * 12, "sk_" + "test_" + "a1" * 12),
 )

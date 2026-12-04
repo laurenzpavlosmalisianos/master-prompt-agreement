@@ -14,10 +14,17 @@ Where a standards, ARIA, or browser-support detail decides something, check the 
 
 ## Accessibility and CSS
 
-- A clean automated audit is not conformance. Test keyboard operation, visible and unobscured focus, accessible name, role, and value, reflow at 320 CSS pixels, 200% zoom, text-spacing overrides, target size, reduced motion, and forced colours. Content shown on hover or focus must be dismissible, hoverable, and persistent.
+- A clean automated audit is not conformance. Test keyboard operation, visible and unobscured focus, accessible name, role, and value, reflow at 320 CSS pixels, 200% zoom, text-spacing overrides, target size, reduced motion, and forced colours. Content shown on hover or focus must be dismissible, hoverable, and persistent. Nothing flashes more than three times in any one second, the impact frames and hit flashes of an animation included.
 - Move focus into overlays and dynamic content, restore it on dismissal, and give focus a sensible destination when the focused element is removed.
 - Screen readers voice changes to a live region that is already in the page and often skip one that arrives holding its message. Add the region empty, ideally in the initial markup, and set its content only after assistive technology has had time to register it.
 - Choose `alt` by the image's role: empty for decoration, the action or destination for a functional image.
+
+## Interaction and failure
+
+- Perceived latency follows the first visible response, not completion. Aim to answer every action within about 100 milliseconds with a pressed or busy state, and show progress when the result takes longer than a second. What decides is Interaction to Next Paint for real visitors, where 200 milliseconds or less at the 75th percentile counts as good; before release, measure on a throttled connection and a slow device, not on the development machine.
+- Where the interface shows a change before the server confirms it (optimistic UI), test the refusal and the race: the change is rolled back visibly with the reason, a retry cannot apply it twice, and a late response to an older request does not overwrite newer state.
+- Test the degraded page: script blocked or failed, a third-party host unreachable, the network lost after loading, a feature the browser lacks. Under graceful degradation the content stays readable and the primary action works or says why it cannot; a blank page or a control that does nothing is a defect.
+- A public page holds no plain HTTP URL in links, form actions, redirects, or embedded resources. Browsers block or upgrade mixed content, and Chrome asks the user by default before it opens a plain HTTP page on a public host.
 
 ## Untrusted markup and scripts
 
