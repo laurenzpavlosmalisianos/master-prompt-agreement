@@ -9,11 +9,17 @@
 - `mpa-delegation`: approvals of an unattended run are enforced through permission and sandbox settings, and a resumable run records each outside action before it takes it.
 - `mpa-wordpress`: remote plugin notices and feeds are fetched over HTTPS and escaped before they reach an admin screen; the WordPress 7.2 changes to the Abilities API, the Interactivity API, SQL modes, REST responses, and the `/random/` endpoint.
 - `mpa-apache-httpd`: the 2.4.72 changes to conditional requests, HTTP/2 negotiation, size directives, `SSLProtocol`, `SetEnvIfExpr`, `SetEnvFromFile`, and `AuthDigestShmemSize`.
+- `mpa-agent-instructions`: fixed resource and time limits in a comparison, a fresh environment and a reference solution per task, end-state grading, rules for a model judge, and the shape of a tool written for agents.
+- `mpa-delegation`: what a helper's brief holds, pass-or-fail done criteria, a criteria file that spans sessions, helpers that all fail on one check, and no search for other credentials after an authentication failure.
+- `mpa-agent-inputs`: path checks after resolving links, revocable tokens per session, defences judged over many attempts, and what to store in agent memory.
+- `mpa-review`: tests that exit successfully before their assertions, and production code that branches on test inputs.
+- `CONTRIBUTING.md`: the rule an agent most needs comes first in a skill.
 - `mpa-hugo`: the v0.171.1 and v0.171.2 limits on themes, content adapter paths, Org setup files, shortcode output, CSS imports, module mounts, and Windows junctions, and the v0.172 render hook URL changes.
 
 ### Changed
 
 - The stack skills cover Go 1.27.5, Python 3.15.3, Node.js 26.15.0, nginx stable 1.30.9 and mainline 1.31.11, Apache HTTP Server 2.4.72, Hugo v0.172.2, WordPress 7.2, Kubernetes 1.37.4, and Laravel 13.46.0. The other versions on the coverage lines are unchanged.
+- `README.md` and `docs/runtimes.md` describe the OS sandbox as a guard against mistakes, not a security boundary, and name deny rules, hooks, managed settings, and a container or virtual machine as the firm limits. `docs/runtimes.md` adds the Claude Code push commands that an `ask` rule misses, boundaries lost to compaction, and where `autoMode` settings are read.
 
 ### Security
 
