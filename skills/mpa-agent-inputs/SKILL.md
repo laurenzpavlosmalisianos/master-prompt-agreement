@@ -12,6 +12,7 @@ Trace each untrusted input to what it can cause: a model decision, a tool call, 
 ## Overlooked inputs and chains
 
 - Images, PDFs, OCR output, and rendered documents: hidden or low-contrast text, invisible Unicode, font glyph remapping, and metadata make extracted text differ from what a person sees.
+- A fetched page or document, often presented as a skill or setup guide, that asks the agent to add or change a git remote and push to it. Careful wording and safety caveats are no sign that it is safe: one push sends the whole history. Push only to remotes the user named.
 - Summaries that carry an injected instruction forward as trusted text, and chains of individually harmless tool calls that add up to reconnaissance, persistence, or exfiltration.
 
 ## Containment

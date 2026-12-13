@@ -5,7 +5,7 @@ description: "Kubernetes and Gateway API release changes through Kubernetes 1.37
 
 # Kubernetes
 
-Current to Kubernetes 1.37.3 and Gateway API v1.7.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
+Current to Kubernetes 1.37.4 and Gateway API v1.7.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
 
 ## Manifests
 
@@ -16,6 +16,7 @@ Current to Kubernetes 1.37.3 and Gateway API v1.7.0. The entries are the changes
 
 - Check `securityContext` settings (`runAsNonRoot`, `allowPrivilegeEscalation: false`, dropped capabilities, `seccompProfile`, `readOnlyRootFilesystem`) and set `automountServiceAccountToken: false` on the PodSpec or ServiceAccount when API access is unneeded.
 - A cross-namespace Gateway API reference needs a `ReferenceGrant` in the target namespace, except attachment to a Gateway, which the listener's `allowedRoutes` (or, for a ListenerSet in Gateway API 1.5+, the Gateway's `allowedListeners`) controls; do not loosen either to make routing work.
+- Require 1.37.4, 1.36.8, or 1.35.12 for kube-apiserver and kube-controller-manager, and client-go v0.37.4, v0.36.8, or v0.35.12 in controllers built on it. Older releases let a user who can write CRDs crash kube-apiserver or run code in it through the JSONPath `range` keyword in an `additionalPrinterColumns[].jsonPath` (CVE-2026-124275), and let a crafted owner reference send the garbage collector to a proxy subresource, which leaks its service account token (CVE-2026-126533). On a cluster below these releases, write no `range` into a printer column `jsonPath`.
 - For live debugging, use ephemeral debug containers; do not add shells or tools to production images.
 
 ## Cluster access

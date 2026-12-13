@@ -15,7 +15,7 @@ Default token permissions, trigger semantics, OIDC claims, and cache isolation d
 
 - Set the workflow token to read-only at the top level and grant write scopes per job; do not rely on the platform default. Every step in a job can read every token and secret that job has.
 - Prefer short-lived OIDC federation to stored cloud, registry, or publishing secrets. When several trust configurations match one publishing identity, each grants on its own; they do not narrow one another.
-- Anyone who can edit a workflow file can exfiltrate every secret it reaches. Protect workflow files with required review.
+- Anyone who can edit a workflow file can exfiltrate every secret it reaches. Protect workflow files with required review, and hold bot and automation accounts to the same branch protection and review as people: a bot that can push to a default or release branch, or change a workflow that reaches publishing secrets, is the shortest path to them.
 - Pin third-party actions, reusable workflows, setup tools, and runner images to a commit or digest, or through the platform's dependency lockfile where it has one; a tag can move. A commit pin does not cover the actions, images, or downloads the pinned action pulls in.
 - For each cache, check who can write and read it. A step whose cache or artifact a lower-trust job can read holds no secrets.
 

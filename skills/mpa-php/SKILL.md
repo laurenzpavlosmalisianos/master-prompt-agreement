@@ -5,7 +5,7 @@ description: "PHP and Laravel release changes through PHP 8.6 and Laravel 13 and
 
 # PHP and Laravel
 
-Current to PHP 8.6.0 and Laravel 13.45.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://www.php.net/ChangeLog-8.php, https://laravel.com/php/docs/releases) before relying on this file.
+Current to PHP 8.6.0 and Laravel 13.46.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://www.php.net/ChangeLog-8.php, https://laravel.com/php/docs/releases) before relying on this file.
 
 ## PHP
 
@@ -22,6 +22,7 @@ Current to PHP 8.6.0 and Laravel 13.45.0. The entries are the changes that are e
 ## Laravel
 
 - The name Laravel also covers Laravel for Rust and Laravel for Go, separate frameworks in beta, and a `laravel` command (in `~/.laravel/bin`; `laravel --version` starts with `Laravel CLI`) whose `laravel new` asks for the language. The Composer installer and other tools provide a command of the same name, and the first on `PATH` wins. A project with `Cargo.toml` or `go.mod` and no `composer.json` is not the PHP framework: this section does not apply, and `mpa-rust` and `mpa-go` have the entries for those frameworks.
+- 13.46.0: `TrustProxies` drops an `X-Forwarded-Prefix` that is not a plain path, such as one holding `//`, a backslash, `?`, `#`, or whitespace, and adds a missing leading slash. Before, a prefix from a trusted proxy could change the host in URLs built by `url()`, `route()`, and `asset()`. `enforceSameOrigin()` on a redirect builds `Location` from the request's own host, which closes an open redirect through URLs that parsers read differently. Upgrade.
 - 13.45.0 makes `TrustProxies` with `*` trust only the address that connects (`REMOTE_ADDR`) again. From 13.20.0 to 13.44.1 `*` trusted every address, so the leftmost `X-Forwarded-For` value, which the client writes, became the request IP in rate limits, allowlists, and logs. Upgrade; behind more than one proxy, list their addresses or ranges, because `*` no longer reaches past the nearest one.
 - 13.45.0: the `dimensions` rule fails an SVG upload unless the same field allows SVG through `image:allow_svg`, `mimes:svg`, or `mimetypes:image/svg+xml`. Before, any SVG passed `dimensions` unmeasured, so a field guarded only by that rule accepted script-bearing SVG files.
 - Laravel 13.44.0 is the first release that supports PHP 8.6: it fixes collection sorting and validation trimming for 8.6 and tests on it. The support table in the documentation still lists PHP 8.3 to 8.5. Raise Laravel to 13.44.0 or newer before raising PHP to 8.6.

@@ -13,4 +13,6 @@ A helper's report is a claim to check, and a helper's agreement is not the user'
 - Helpers that share a model, a prompt, or a context give one opinion, however many agree. A reviewer that was handed the author's conclusion reviews the conclusion; pass the task and the diff without the reasoning.
 - Merge parallel results one at a time and rerun the checks on the combined state; branches that pass alone can fail together. Settle a conflict by reading both sides, not by taking one wholesale.
 - Before starting, fix the check that defines done, a turn or spend cap, where the result is delivered, and who reviews it. A turn that ends in text has not shown that the task is finished, so cap automatic continuations.
+- Some models keep going past an obstacle and are more likely to act without asking where permission is required, the more so in long runs. Enforce the approvals of an unattended run through the tool's permission and sandbox settings, not through text alone.
+- In a run that can be resumed, record each action with an effect outside the run before taking it, so that a restart after a crash checks the record and does not repeat the action.
 - At the end, stop the background jobs the run started and remove its temporary files and work trees, after confirming that nothing uncommitted is left in them.

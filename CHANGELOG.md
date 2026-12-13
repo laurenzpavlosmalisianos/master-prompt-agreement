@@ -1,5 +1,30 @@
 # Changelog
 
+## 9.2.0 - 2026-12-13
+
+### Added
+
+- `mpa-agent-inputs`: a fetched page or document that asks the agent to add a git remote and push to it.
+- `mpa-ci-pipeline`: bot and automation accounts get the same branch protection and review as people.
+- `mpa-delegation`: approvals of an unattended run are enforced through permission and sandbox settings, and a resumable run records each outside action before it takes it.
+- `mpa-wordpress`: remote plugin notices and feeds are fetched over HTTPS and escaped before they reach an admin screen; the WordPress 7.2 changes to the Abilities API, the Interactivity API, SQL modes, REST responses, and the `/random/` endpoint.
+- `mpa-apache-httpd`: the 2.4.72 changes to conditional requests, HTTP/2 negotiation, size directives, `SSLProtocol`, `SetEnvIfExpr`, `SetEnvFromFile`, and `AuthDigestShmemSize`.
+- `mpa-hugo`: the v0.171.1 and v0.171.2 limits on themes, content adapter paths, Org setup files, shortcode output, CSS imports, module mounts, and Windows junctions, and the v0.172 render hook URL changes.
+
+### Changed
+
+- The stack skills cover Go 1.27.5, Python 3.15.3, Node.js 26.15.0, nginx stable 1.30.9 and mainline 1.31.11, Apache HTTP Server 2.4.72, Hugo v0.172.2, WordPress 7.2, Kubernetes 1.37.4, and Laravel 13.46.0. The other versions on the coverage lines are unchanged.
+
+### Security
+
+- `mpa-go`: the releases to require are 1.27.5 and 1.26.12.
+- `mpa-python`: 3.15.3 and 3.14.11 fix tar extraction filters on Windows, proxy credentials sent to a server that is not a proxy, `;` in cookie attributes, and module shadowing in the archive command-line interfaces.
+- `mpa-javascript-typescript`: the releases to require are Node.js 26.15.0, 24.24.0, and 22.24.0.
+- `mpa-nginx`: the releases to require are 1.30.9 and 1.31.11.
+- `mpa-apache-httpd`: the release to require is 2.4.72, which fixes a critical mod_http2 flaw and client certificate bypasses in mod_ssl.
+- `mpa-kubernetes`: the releases to require are 1.37.4, 1.36.8, and 1.35.12, and the matching client-go releases.
+- `mpa-php`: Laravel 13.46.0 drops a malformed `X-Forwarded-Prefix` and closes an open redirect in `enforceSameOrigin()`.
+
 ## 9.1.1 - 2026-12-04
 
 ### Changed
