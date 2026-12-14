@@ -5,7 +5,7 @@ description: "Kubernetes and Gateway API release changes through Kubernetes 1.37
 
 # Kubernetes
 
-Current to Kubernetes 1.37.3 and Gateway API v1.7.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
+Current to Kubernetes 1.37.4 and Gateway API v1.7.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
 
 ## Manifests
 
@@ -35,6 +35,7 @@ The kubelet and kube-proxy may stay up to three minor versions behind the API se
 
 ## Release changes, newest first
 
+- Require 1.37.4, 1.36.8, or 1.35.12 for kube-apiserver and kube-controller-manager, and client-go v0.37.4, v0.36.8, or v0.35.12 in controllers built on it. Older releases let a user who can write CRDs crash kube-apiserver or run code in it through the JSONPath `range` keyword in an `additionalPrinterColumns[].jsonPath` (CVE-2026-124275), and let a crafted owner reference send the garbage collector to a proxy subresource, which leaks its service account token (CVE-2026-126533). On a cluster below these releases, write no `range` into a printer column `jsonPath`.
 - 1.37: on nodes with SELinux, a volume whose CSIDriver sets `seLinuxMount: true` is mounted with the Pod's label and is no longer relabelled file by file, so two Pods with different labels cannot share it on one node and the second fails to start. `securityContext.seLinuxChangePolicy: Recursive` on the Pod keeps the old behaviour.
 - 1.37: a static Pod that references a Secret, a ConfigMap, or another API object is refused; the kubelet has denied these since 1.34 and the opt-out is gone. kube-proxy warns when `mode` is unset, because the default is to move from `iptables` to `nftables`; `ipvs` mode is deprecated since 1.35 and planned for removal in 1.40. Admission webhooks no longer receive TokenReview and access review requests by default. `kubectl run -f` and kube-dns are deprecated. kubeadm no longer reads its `v1beta3` configuration; convert to `v1beta4` with `kubeadm config migrate` from an earlier release before the upgrade.
 - 1.36: Service `spec.externalIPs` is deprecated and returns a warning; kube-proxy support is to go off by default in 1.40 at the earliest and for good in 1.43 at the earliest. Use a LoadBalancer or NodePort Service or Gateway API. `gitRepo` volumes no longer run (off by default since 1.33); fetch with an init container. The API server rejects an IP or CIDR value with leading zeros or with host bits set, such as `192.0.2.5/24`. Stable from this release: user namespaces (`hostUsers: false`), image volumes, and MutatingAdmissionPolicy in `admissionregistration.k8s.io/v1`. For user namespaces, from 1.37.3, 1.36.7, and 1.35.11 the kubelet refuses to start when the subordinate ID range of the `kubelet` user in `/etc/subuid` or `/etc/subgid` reaches 4294967295, or while a Pod on the node still holds a range that does.

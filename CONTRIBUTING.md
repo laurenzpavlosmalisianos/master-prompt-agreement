@@ -15,6 +15,7 @@ Python 3.11 or newer, standard library only. Run Python with `-B`. Without `uv`,
 
 - The tests check the form: `skills/<name>/SKILL.md` and nothing else in that directory; a frontmatter of exactly `name`, equal to the directory name, and `description`, a double-quoted, single-line string without `<` or `>`; a row in the table of `skills/README.md`; and the size caps, which are `CAPS`, `DESCRIPTION_CAP`, and `SKILL_CAP` in `tests/test_texts.py`. The block, the template, and the descriptions load in every session, so their caps are tight; a skill body loads on demand, and its cap is the body size that the Agent Skills format recommends as the most.
 - `description` says what the skill covers and when to use it, because it is all an agent sees before it opens the skill. It stays short: every installed description loads in every session. It names another skill only where matching the wrong one would lead to a harmful step; it does not ask for a second skill alongside.
+- The rule an agent most needs comes first in a skill body: some tools keep only the start of a long skill after the context is compacted.
 - A line is in a skill because it changes what an agent does. Sentences are plain imperatives, with the reason attached where it is not obvious.
 - A rule lives in one skill. Another skill refers to it by skill name.
 - A statement about a tool's behaviour is true for the versions it names.

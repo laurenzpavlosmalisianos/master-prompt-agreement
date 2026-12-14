@@ -1,5 +1,36 @@
 # Changelog
 
+## 9.2.0 - 2026-12-14
+
+### Added
+
+- `mpa-agent-inputs`: a fetched page or document that asks the agent to add a git remote and push to it, revocable tokens per session, defences judged over many attempts, and what to store in agent memory.
+- `mpa-agent-instructions`: fixed resource and time limits in a comparison, a fresh environment and a reference solution per task, end-state grading, rules for a model judge, and the shape of a tool written for agents.
+- `mpa-apache-httpd`: the 2.4.72 changes to conditional requests, HTTP/2 negotiation, size directives, `SSLProtocol`, `SetEnvIfExpr`, `SetEnvFromFile`, and `AuthDigestShmemSize`.
+- `mpa-ci-pipeline`: bot and automation accounts get the same branch protection and review as people.
+- `mpa-delegation`: what a helper's brief holds, pass-or-fail done criteria, a criteria file that spans sessions, helpers that all fail on one check, no search for other credentials after an authentication failure, approvals of an unattended run enforced through permission and sandbox settings, and a resumable run recording each outside action before taking it.
+- `mpa-hugo`: the v0.171.1, v0.171.2, and v0.172.3 limits on themes, content adapter paths, Org setup files, shortcode output and URLs, CSS imports, module mounts, and Windows junctions, and the v0.172 render hook URL changes.
+- `mpa-review`: tests that exit successfully before their assertions, and production code that branches on test inputs.
+- `mpa-wordpress`: remote plugin notices and feeds are fetched over HTTPS and escaped before they reach an admin screen; the WordPress 7.2 changes to the Abilities API, the Interactivity API, SQL modes, REST responses, and the `/random/` endpoint.
+- `CONTRIBUTING.md`: the rule an agent most needs comes first in a skill.
+- `README.md`: `Limits` states that skill triggering is not measured and that skill descriptions are checked by reading.
+
+### Changed
+
+- The stack skills cover Go 1.27.5, Python 3.15.3, Node.js 26.15.0, nginx stable 1.30.9 and mainline 1.31.11, Apache HTTP Server 2.4.72, Hugo v0.172.3, WordPress 7.2, Kubernetes 1.37.4, Laravel 13.46.0, and GitHub Actions runner 2.339.0. The other versions on the coverage lines are unchanged.
+- `README.md` and `docs/runtimes.md` describe the OS sandbox of some runtimes, such as Claude Code, as a guard against mistakes, not a security boundary, and name deny rules on built-in tools, hooks that read the whole command, managed settings, and a container or virtual machine as the firm limits. `docs/runtimes.md` adds the Claude Code push commands that an `ask` rule misses, boundaries lost to compaction, where `autoMode` settings are read, and a link to the auto-mode configuration page.
+
+### Security
+
+- `mpa-go`: the releases to require are 1.27.5 and 1.26.12.
+- `mpa-python`: the releases to require are 3.15.3 and 3.14.11 (and 3.13.18 on 3.13, which lacks the 3.15.3 and 3.14.11 fixes).
+- `mpa-javascript-typescript`: the releases to require are Node.js 26.15.0, 24.24.0, and 22.24.0.
+- `mpa-nginx`: the releases to require are 1.30.9 and 1.31.11.
+- `mpa-apache-httpd`: the release to require is 2.4.72, which fixes a critical mod_http2 flaw and client certificate bypasses in mod_ssl.
+- `mpa-hugo`: v0.172.3 strips control characters before checking URLs in shortcode output; a site building untrusted content or themes needs v0.172.3 or newer.
+- `mpa-kubernetes`: the releases to require are 1.37.4, 1.36.8, and 1.35.12, and the matching client-go releases.
+- `mpa-php`: Laravel 13.46.0 drops a malformed `X-Forwarded-Prefix` and closes an open redirect in `enforceSameOrigin()`.
+
 ## 9.1.1 - 2026-12-04
 
 ### Changed

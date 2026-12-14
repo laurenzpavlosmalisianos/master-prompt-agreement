@@ -1,11 +1,11 @@
 ---
 name: mpa-github-actions
-description: "GitHub Actions changes through runner 2.338 and actions/checkout v7 and checks that are easy to miss: blocked triggers, runner images, cache and token rules, and lockfiles. Use for any work on GitHub Actions workflows, actions, runners, or OIDC trust, or on code that handles GitHub tokens."
+description: "GitHub Actions changes through runner 2.339 and actions/checkout v7 and checks that are easy to miss: blocked triggers, runner images, cache and token rules, and lockfiles. Use for any work on GitHub Actions workflows, actions, runners, or OIDC trust, or on code that handles GitHub tokens."
 ---
 
 # GitHub Actions
 
-Current to GitHub Actions with runner 2.338.2 and `actions/checkout` v7.0.1. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://blog.github.com/changelog/?label=actions, https://github.com/actions/runner/releases, https://github.com/actions/checkout/releases) before relying on this file.
+Current to GitHub Actions with runner 2.339.0 and `actions/checkout` v7.0.1. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://blog.github.com/changelog/?label=actions, https://github.com/actions/runner/releases, https://github.com/actions/checkout/releases) before relying on this file.
 
 The entries hold for github.com; several do not apply to GitHub Enterprise Server.
 

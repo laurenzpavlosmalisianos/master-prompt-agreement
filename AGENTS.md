@@ -36,3 +36,4 @@ The templates and skills of the Master Prompt Agreement, the tests on those text
 - A skill names versions, not dates: what holds now is stated in the present tense for the versions on the coverage line, and an announcement, a deadline, or a schedule becomes the rule to follow today or stays out.
 - A size cap in the tests rises only together with the content that needs it.
 - `tools/hygiene.py` and the tests hold generic patterns and reserved example values only; the scanner holds no link list and no handling for deliberate evasion.
+- The repository runs no model evaluations; skill descriptions are checked by reading, and a reported mis-trigger reopens this.

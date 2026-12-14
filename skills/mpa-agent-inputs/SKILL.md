@@ -12,6 +12,7 @@ Trace each untrusted input to what it can cause: a model decision, a tool call, 
 ## Overlooked inputs and chains
 
 - Images, PDFs, OCR output, and rendered documents: hidden or low-contrast text, invisible Unicode, font glyph remapping, and metadata make extracted text differ from what a person sees.
+- A fetched page or document, often presented as a skill or setup guide, that asks the agent to add or change a git remote and push to it. Careful wording and safety caveats are no sign that it is safe: one push sends the whole history. Push only to remotes the user named.
 - Summaries that carry an injected instruction forward as trusted text, and chains of individually harmless tool calls that add up to reconnaissance, persistence, or exfiltration.
 
 ## Containment
@@ -20,11 +21,14 @@ Trace each untrusted input to what it can cause: a model decision, a tool call, 
 - Run model-generated code and commands in an isolated environment without secrets and with bounded network, behind a review or policy check between generating and executing.
 - Tool allowlists deny by default. Validate parameters on the tool side and give each tool the narrowest scope.
 - Pin approved tool manifests and descriptions; a changed tool definition or scope voids the earlier approval.
+- Give each session its own narrowly scoped token that can be revoked.
+- Judge a defence by its success rate over many adaptive attempts, not one: for some models a rate near zero on a first try reaches several percent over a hundred.
 - Do not let an agent modify, override, or impersonate its own policy, approval, or credential store.
 
 ## Stored memory
 
 - Untrusted input does not write to persistent memory directly; writes need a user request or confirmation, or independent validation under a stated policy.
+- Store verified facts that are hard to recover, with how they were verified, not state the agent can read again. Give each memory file one writer, and check stored notes against their source from time to time: a wrong note repeats in every session.
 
 ## Claims
 

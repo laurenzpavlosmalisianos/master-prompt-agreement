@@ -1,11 +1,11 @@
 ---
 name: mpa-apache-httpd
-description: "Apache HTTP Server release changes through 2.4.71 and easy-to-miss checks: the patched release, ETag and caching directives, and what .htaccess can set. Use for any work on .htaccess, httpd.conf, virtual hosts, rewrites, headers, caching, compression, or TLS, on shared hosting or your own server."
+description: "Apache HTTP Server release changes through 2.4.72 and easy-to-miss checks: the patched release, ETag and caching directives, and what .htaccess can set. Use for any work on .htaccess, httpd.conf, virtual hosts, rewrites, headers, caching, compression, or TLS, on shared hosting or your own server."
 ---
 
 # Apache HTTP Server
 
-Current to Apache HTTP Server 2.4.71. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than 2.4.71, read the release notes (https://downloads.apache.org/httpd/CHANGES_2.4, https://httpd.apache.org/security/vulnerabilities_24.html) before relying on this file.
+Current to Apache HTTP Server 2.4.72. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than 2.4.72, read the release notes (https://downloads.apache.org/httpd/CHANGES_2.4, https://httpd.apache.org/security/vulnerabilities_24.html) before relying on this file.
 
 ## Find out what runs
 
@@ -17,17 +17,19 @@ Current to Apache HTTP Server 2.4.71. The entries are the changes that are easy 
 ## What .htaccess can set
 
 - Valid in `.htaccess` when the host allows the class. `FileInfo`: `Header`, `RequestHeader`, `RewriteEngine`, `RewriteCond`, `RewriteRule`, `RewriteBase`, `Redirect`, `ErrorDocument`, `FileETag`, `AddType`, `AddHandler`, `AddOutputFilterByType`, `SetOutputFilter`, `SetEnvIf`. `Indexes`: `ExpiresActive`, `ExpiresByType`, `ExpiresDefault`, `DirectoryIndex`, `FallbackResource`. `AuthConfig`: the authentication directives, `Require`, `SSLRequireSSL`. `Options`: `Options`.
-- Server configuration only, so on shared hosting a request to the host: `DeflateAlterETag`, `BrotliAlterETag`, `RewriteMap`, `Protocols` (HTTP/2), `SSLProtocol`, `SSLEngine`, `SSLCertificateFile`, `SSLOpenSSLConfCmd`, `SSLUseStapling`, `ServerTokens`, `TraceEnable`, `Alias`, module loading, `<VirtualHost>`, `<Directory>`, `<Location>`, and `AllowOverride` itself.
+- Server configuration only, so on shared hosting a request to the host: `DeflateAlterETag`, `BrotliAlterETag`, `RewriteMap`, `Protocols` (HTTP/2), `SSLProtocol`, `SSLEngine`, `SSLCertificateFile`, `SSLOpenSSLConfCmd`, `SSLUseStapling`, `SetEnvFromFile`, `ServerTokens`, `TraceEnable`, `Alias`, module loading, `<VirtualHost>`, `<Directory>`, `<Location>`, and `AllowOverride` itself.
 
 ## ETag, compression, and conditional requests
 
-- No release from 2.4.59 to 2.4.71 changes how ETags are built or sent. The directives that decide it are older, so the running version matters: `FileETag` defaults to `MTime Size`; its `Digest` keyword (first released in 2.4.48) builds the tag from the file's content, so the tag survives a deployment that resets file times and is the same on every server behind a balancer. 2.4.48 fixes a regression that stripped `ETag` from 304 responses.
+- No release from 2.4.59 to 2.4.72 changes how ETags are built or sent. The directives that decide it are older, so the running version matters: `FileETag` defaults to `MTime Size`; its `Digest` keyword (first released in 2.4.48) builds the tag from the file's content, so the tag survives a deployment that resets file times and is the same on every server behind a balancer. 2.4.48 fixes a regression that stripped `ETag` from 304 responses.
 - mod_deflate appends `-gzip` to the ETag of each response it compresses, so the tag a client sends back never matches and a conditional request for a compressed response gets the full body again, not a 304. `DeflateAlterETag` (2.4.58+; `AddSuffix` is the default, `NoChange` keeps the tag, `Remove` drops it) controls this, and mod_brotli has `BrotliAlterETag` with the same values. Both are server configuration only: in `.htaccess` they cause a 500, and below 2.4.58 `DeflateAlterETag` does not exist. From `.htaccess`, `FileETag None` removes the tag and leaves revalidation to `Last-Modified`.
+- From 2.4.72 a matching `If-None-Match` makes the server ignore `If-Modified-Since`, and a satisfied `If-Match` makes it ignore `If-Unmodified-Since`, as RFC 9110 orders them; a resource without a modification date no longer gets a wrong 304 or 412. A check that expected a 304 or 412 from the date header alone can change result.
 - 2.4.66 fixes 304 responses that mod_cache hands to an HTTP/2 client. 2.4.70 stops mod_cache from storing a response whose `Vary: *` was set through `Header always`.
 
 ## Releases, newest first
 
-- Require 2.4.71. The releases from 2.4.66 to 2.4.71 fix more than fifty vulnerabilities, which the advisory page in the coverage line lists. 2.4.71 fixes a mod_http2 heap corruption that can lead to remote code execution (CVE-2026-119618, 2.4.55 to 2.4.70).
+- Require 2.4.72. The releases from 2.4.66 to 2.4.72 fix more than sixty vulnerabilities, which the advisory page in the coverage line lists. 2.4.72 fixes a critical mod_http2 flaw in host name lookups that can lead to remote code execution (CVE-2026-137827); client certificate checks that a per-directory `SSLVerifyClient` or `SSLVerifyDepth` sets, or a per-location `SSLVerifyClient require` under HTTP/2, being bypassed (CVE-2026-121991, CVE-2026-106165, CVE-2026-140065); a race in mod_authn_socache; wrong authorization with `AuthLDAPCompareDNOnServer On` and `Require ldap-dn`; and crashes in mod_http2, mod_ssl, and the event MPM. 2.4.71 fixes a mod_http2 heap corruption that can lead to remote code execution (CVE-2026-119618, 2.4.55 to 2.4.70).
+- 2.4.72 offers `h2` only through ALPN on TLS connections, no longer through `Upgrade`. Size directives such as `LimitRequestBody` take the suffixes `b`, `k`, `m`, and `g`, and any other trailing text stops the server at startup; so does an `SSLProtocol` that leaves no protocol enabled. `SetEnvIfExpr` no longer sets `$N` from an earlier match. `SetEnvFromFile` (mod_env) reads `name=value` lines at startup, and `AuthDigestShmemSize` defaults to 8192 bytes.
 - 2.4.69 turns `MDServerStatus` off by default, drops RFC 2069 support from mod_auth_digest, and rejects control characters in the reason phrase of an interim response. It fixes CVE-2026-42356 (2.4.60 to 2.4.68): the target of some internal redirects from a CGI program is itself run as CGI when it lies in a CGI-enabled directory and has no extension mod_mime knows.
 - 2.4.68 adds OpenSSL 4.0 support and `%{m}t` (milliseconds) in `ErrorLogFormat`; mod_ssl sets the auth type to `ClientCert` when a client certificate authenticates the request.
 - 2.4.66 adds `SSLVHostSNIPolicy` (see 2.4.64 below) and `ListenTCPDeferAccept`, and stops Server Side Includes from passing the query string to `#exec cmd` (CVE-2025-58098).
