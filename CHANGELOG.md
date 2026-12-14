@@ -19,7 +19,7 @@
 ### Changed
 
 - The stack skills cover Go 1.27.5, Python 3.15.3, Node.js 26.15.0, nginx stable 1.30.9 and mainline 1.31.11, Apache HTTP Server 2.4.72, Hugo v0.172.2, WordPress 7.2, Kubernetes 1.37.4, and Laravel 13.46.0. The other versions on the coverage lines are unchanged.
-- `README.md` and `docs/runtimes.md` describe the OS sandbox as a guard against mistakes, not a security boundary, and name deny rules, hooks, managed settings, and a container or virtual machine as the firm limits. `docs/runtimes.md` adds the Claude Code push commands that an `ask` rule misses, boundaries lost to compaction, and where `autoMode` settings are read.
+- `README.md` and `docs/runtimes.md` describe the OS sandbox of some runtimes, such as Claude Code, as a guard against mistakes, not a security boundary, and name deny rules, hooks, managed settings, and a container or virtual machine as the firm limits. `docs/runtimes.md` adds the Claude Code push commands that an `ask` rule misses, boundaries lost to compaction, and where `autoMode` settings are read.
 
 ### Security
 

@@ -124,7 +124,7 @@ When a tool does not load `AGENTS.md` or a skill, [docs/runtimes.md](docs/runtim
 ## Limits
 
 - The working agreement and the guides are plain-text instructions, and nothing enforces them. How closely an agent follows them depends on the tool and the model.
-- A runtime's OS sandbox catches mistakes, such as a write outside the project; it is not a security boundary, because whoever chooses the commands can get past it. Deny rules, hooks, and managed settings set firm limits on what an agent may do, and a container or virtual machine limits what it can reach. [docs/runtimes.md](docs/runtimes.md) provides copy-paste starter permission snippets and links to official sandbox docs.
+- In some runtimes, such as Claude Code, the OS sandbox catches mistakes, such as a write outside the project, but is not a security boundary, because whoever chooses the commands can get past it. Deny rules, hooks, and managed settings set firm limits on what an agent may do, and a container or virtual machine limits what it can reach. [docs/runtimes.md](docs/runtimes.md) provides copy-paste starter permission snippets and links to official sandbox docs.
 - Nothing here checks that the agent's work is correct. Tests and review do that.
 
 ## Remove
