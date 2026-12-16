@@ -17,6 +17,7 @@ If a suspicious package, install hook, or suggested recovery command has already
 ## Vulnerabilities and licences
 
 - Rank advisories by whether the affected code is reachable, exposed, and known to be exploited, checking affected versions against the registry or vendor advisory; scanner severity and clean audit commands do not replace these checks.
+- When an advisory has no fix and the maintainer does not answer, plan the move to a maintained replacement and find every package that pulls the affected one in; downgrade only to a version the advisory names as unaffected.
 - When an advisory on shipped code is suppressed and not fixed, record the advisory, the package and version, the reason the code is not reachable, and an expiry.
 
 ## Report

@@ -1,5 +1,17 @@
 # Changelog
 
+## 9.3.0 - 2026-12-16
+
+### Added
+
+- `mpa-secure-coding`: CR and LF rejected in every value of a line-based protocol, the number of forwarding hops an edge trusts behind another proxy, signing proxies that forward only their own parameters, and development servers bound to loopback.
+- `mpa-ci-pipeline`: publish jobs run in a protected environment with a reviewer's approval, because build provenance does not show that the source was reviewed.
+- `mpa-dependency-change`: an advisory without a fix from an unresponsive maintainer leads to a planned replacement, not a blind downgrade.
+
+### Fixed
+
+- `mpa-php`: the Laravel support table lists PHP 8.3 to 8.6, so the note that it stops at 8.5 is gone.
+
 ## 9.2.0 - 2026-12-14
 
 ### Added
