@@ -1,5 +1,27 @@
 # Changelog
 
+## 9.3.0 - 2026-12-16
+
+### Added
+
+- `mpa-ci-pipeline`: independent approval and isolated credentials for publish jobs, tag protection with release-branch reachability and approved-revision checks for tag-based releases, and noting that publish attestations or build provenance alone do not establish source review.
+- `mpa-dependency-change`: tracing direct and transitive dependency paths and reducing exposure for a reachable unpatched vulnerability while planning a maintained replacement, and requiring positive unaffected evidence plus advisory and compatibility checks before downgrading.
+- `mpa-github-actions`: upgrading runner 2.339.0 to 2.339.1 or newer for Windows `config.cmd --runasservice` failures, and upgrading container hooks to v0.9.1 or newer (bundled in runner image 2.339.1) for `k8s-novolume` workspace copying regressions.
+- `mpa-kubernetes`: Kubernetes 1.38.0 changes to OIDC RSA JWK key size limits (>4096 bits), kubelet env-file single-quote parsing, Windows committed-memory metrics, removed and locked feature gates, removed `kubectl` WebSocket env vars, GA `PodLevelResources`, `InPlacePodLevelResourcesVerticalScaling`, and `kuberc`, and removed `apidiscovery.k8s.io/v2beta1` Go types.
+- `mpa-secure-coding`: rejecting CR and LF in single-line protocol command and header fields while preserving protocol framing and escaped log delimiters; trusting forwarding headers only from configured proxies with client-header stripping and topology-matched hop counts; authorizing resources and allowlisting signed proxy parameters with cache-key coverage; and binding development servers to loopback by default while keeping host and origin checks.
+
+### Changed
+
+- The stack skills cover Kubernetes 1.38.0, GitHub Actions runner 2.339.1, Laravel 13.48.0, and Swift 6.4.4. `mpa-php` and `mpa-swift` also link the official GitHub releases pages in their coverage lines. The other versions on the coverage lines are unchanged.
+
+### Fixed
+
+- `mpa-php`: Laravel 13's documented PHP support range now lists 8.3 to 8.6, and the 13.44.0 PHP 8.6 note refers to numeric validation of whitespace.
+
+### Security
+
+- `mpa-kubernetes`: the releases to require include Kubernetes 1.38.0 and client-go v0.38.0 alongside 1.37.4, 1.36.8, and 1.35.12 (1.38.0 carries both CVE-2026-124275 and CVE-2026-126533 fixes).
+
 ## 9.2.0 - 2026-12-14
 
 ### Added

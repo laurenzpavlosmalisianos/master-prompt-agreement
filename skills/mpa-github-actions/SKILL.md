@@ -5,7 +5,7 @@ description: "GitHub Actions changes through runner 2.339 and actions/checkout v
 
 # GitHub Actions
 
-Current to GitHub Actions with runner 2.339.0 and `actions/checkout` v7.0.1. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://blog.github.com/changelog/?label=actions, https://github.com/actions/runner/releases, https://github.com/actions/checkout/releases) before relying on this file.
+Current to GitHub Actions with runner 2.339.1 and `actions/checkout` v7.0.1. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://blog.github.com/changelog/?label=actions, https://github.com/actions/runner/releases, https://github.com/actions/checkout/releases) before relying on this file.
 
 The entries hold for github.com; several do not apply to GitHub Enterprise Server.
 
@@ -20,6 +20,7 @@ The entries hold for github.com; several do not apply to GitHub Enterprise Serve
 
 - `ubuntu-latest` is Ubuntu 26.04, `macos-latest` is macOS 26, and `windows-latest` is Windows Server 2025 with Visual Studio 2026; `macos-14` is retired. A build that broke without a commit points here. `ubuntu-24.04`, `macos-15`, and `windows-2022` keep the older images.
 - Runners have no Node 20: JavaScript actions run on Node 24, no variable opts out, and an action still on `node20` needs a release with `runs.using: node24`. Self-hosted runners on ARM32 or on macOS 13.4 and older are unsupported.
+- For Windows `config.cmd --runasservice` failures on runner 2.339.0, upgrade to 2.339.1 or newer. For `k8s-novolume` workspace copying regressions, upgrade container hooks to v0.9.1 or newer, bundled in runner image 2.339.1.
 
 ## Caches, tokens, and identity
 
