@@ -1,5 +1,19 @@
 # Changelog
 
+## 9.5.0 - 2026-12-17
+
+### Added
+
+- `mpa-php`: server-side prepared statements and a `utf8mb4` connection instead of escaping, commands run through `proc_open()` with an argument array in a C or UTF-8 locale instead of shell escaping or the fifth argument of `mail()`, and the PHP-FPM status page kept off public hosts.
+
+### Changed
+
+- The stack skills cover PHP 8.6.1. The other versions on the coverage lines are unchanged.
+
+### Security
+
+- `mpa-php`: the releases to require are 8.6.1, 8.5.14, 8.4.29, 8.3.38, and 8.2.37, which fix SQL injection on `gb18030` connections (CVE-2026-151070), command injection through shell escaping under legacy multibyte locales (CVE-2026-128988), Apache module memory safety flaws (CVE-2026-151113, CVE-2026-150630), and cross-site scripting in the PHP-FPM sample status page (CVE-2026-150387).
+
 ## 9.4.0 - 2026-12-17
 
 ### Added
