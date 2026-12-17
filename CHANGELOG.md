@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.5.0 - 2026-12-17
+
+### Changed
+
+- The stack skills cover TypeScript 7.1.2 and Node.js 26.15.1. The other versions on the coverage lines are unchanged.
+- `mpa-javascript-typescript`: adds TypeScript 7.1.2 checks (content mappers with `--runExternalCode`, `--disableDynamicImportExtensionRewriting`, stricter distributive conditional types, ambient import-attribute declarations, and compiler API disposal and snapshot isolation) and Node.js 26.15.1 checks (`node:sqlite` permission-model enforcement and URI rejection, `urlToHttpOptions()` realm-checked `URL` option copying, and HTTP/2 resets before `END_STREAM`).
+
+### Security
+
+- `mpa-javascript-typescript`: raises the Node.js 26 minimum to 26.15.1 for V8 memory corruption in `JSON.parse()` (CVE-2026-143945); Node.js 24 and 22 are unaffected and remain at 24.24.0 and 22.24.0. Adds post-deployment runtime verification (`process.version` on running processes and image digests rather than `node --version` or the V8 version).
+
 ## 9.4.0 - 2026-12-17
 
 ### Added
