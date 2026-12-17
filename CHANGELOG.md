@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.5.0 - 2026-12-17
+
+### Changed
+
+- The stack skills cover Node.js 26.15.1. The other versions on the coverage lines are unchanged.
+
+### Security
+
+- `mpa-javascript-typescript`: the releases to require are Node.js 26.15.1, 24.24.0, and 22.24.0. 26.15.1 fixes critical memory corruption after `JSON.parse()` rejects a malformed, deeply nested document (CVE-2026-143945), which `try`/`catch` does not contain; 24 and 22 are not affected. The skill adds checking the running version in every image and host, rebuilding from a fixed base image, and restarting long-running processes.
+
 ## 9.4.0 - 2026-12-17
 
 ### Added
