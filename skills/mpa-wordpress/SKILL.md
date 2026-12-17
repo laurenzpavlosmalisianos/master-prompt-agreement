@@ -16,6 +16,7 @@ Current to WordPress 7.2. The entries are the changes that are easy to miss, not
 - 7.2 removes the Interactivity API directive `data-wp-ignore`, directive identifiers with two hyphens, and negated function references in directives. The new `data-wp-html` directive renders HTML only from values marked with `asDangerousHTML()` or `wp_interactivity_as_dangerous_html()`, which do not sanitize, so mark only trusted or sanitized markup.
 - 7.2 turns off `NO_BACKSLASH_ESCAPES` for its own database session, the comments REST endpoint takes `status` as an array, and revision and autosave REST responses carry only meta registered for revisions. The new `/random/` endpoint redirects to a random published post; a custom post type sets whether it takes part with `randomable` in `register_post_type()`, and the `wp_enable_random_content_redirect` filter turns it off for the site.
 - Fetch a plugin's remote notices, feeds, and changelogs over HTTPS only, and escape them before they reach an admin screen: a vendor feed is untrusted input, and markup in it runs with the session of the administrator who views it.
+- When a plugin's admin-screen content may be compromised, update it with WP-CLI or a file deployment, not from the dashboard, where the injected script runs with the viewing administrator's session. Updating removes neither plugins nor administrator accounts the attacker added; check for both.
 - Reject `unserialize()` and `maybe_unserialize()` on untrusted data to prevent PHP object injection; decode JSON instead.
 
 ## Site and server hardening

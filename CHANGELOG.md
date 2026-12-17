@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.4.0 - 2026-12-17
+
+### Added
+
+- `mpa-ci-pipeline`: job logs as an exfiltration channel that masking and egress allowlists do not close, review for pipeline scripts and log redaction code, and checking that branch protection actually enforces its required checks and reviews.
+- `mpa-incident`: a secret that reached a readable log, artifact, or page counts as leaked after deletion, and rotation runs in dependency order.
+- `mpa-infrastructure-as-code`: workload identities hold no rights to mint credentials for other identities, assume broad cross-account administrator roles, or change identity provider groups.
+- `mpa-kubernetes`: blocking pod access to the node's instance metadata (on AWS, IMDSv2 with a hop limit of 1) without turning the metadata service off.
+- `mpa-secure-coding`: mail authentication results do not identify the person who sent a message, and updaters verify a signature on every downloaded file against a key the update server does not hold.
+- `mpa-wordpress`: updating a plugin whose admin-screen content may be compromised from WP-CLI or a file deployment, then checking for added plugins and administrator accounts.
+
 ## 9.3.0 - 2026-12-16
 
 ### Added

@@ -15,6 +15,7 @@ Cleaning up first destroys evidence and can widen the damage. Until the user say
 ## Leaked or committed secret
 
 - Rewriting history is a separate decision for the user. It disrupts collaborators and removes evidence.
+- A secret that reached a log, artifact, or page someone else could read is leaked even after the copy is deleted. Recommend rotation in dependency order: first the stores and keys that issue or protect other secrets, then what they hold.
 
 ## Code may have run on a workstation or runner
 
