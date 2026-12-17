@@ -15,6 +15,7 @@ Current to Kubernetes 1.38.0 and Gateway API v1.7.0. The entries are the changes
 ## Security and tenancy
 
 - Check `securityContext` settings (`runAsNonRoot`, `allowPrivilegeEscalation: false`, dropped capabilities, `seccompProfile`, `readOnlyRootFilesystem`) and set `automountServiceAccountToken: false` on the PodSpec or ServiceAccount when API access is unneeded.
+- Prevent workloads from obtaining node credentials through cloud instance metadata. On EC2, require IMDSv2 and use a response hop limit of 1 where workloads do not need IMDS; restrict `hostNetwork` separately and verify isolation. Give workloads scoped identities and check node dependencies before disabling metadata.
 - A cross-namespace Gateway API reference needs a `ReferenceGrant` in the target namespace, except attachment to a Gateway, which the listener's `allowedRoutes` (or, for a ListenerSet in Gateway API 1.5+, the Gateway's `allowedListeners`) controls; do not loosen either to make routing work.
 - For live debugging, use ephemeral debug containers; do not add shells or tools to production images.
 

@@ -15,6 +15,7 @@ Cleaning up first destroys evidence and can widen the damage. Until the user say
 ## Leaked or committed secret
 
 - Rewriting history is a separate decision for the user. It disrupts collaborators and removes evidence.
+- Treat a secret exposed to unauthorized readers as compromised even after deletion. Recommend prompt revocation or containment of exposed credentials; secure compromised stores and issuers before issuing replacements, then replace affected dependent credentials and verify recovery.
 
 ## Code may have run on a workstation or runner
 

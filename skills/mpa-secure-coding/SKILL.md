@@ -15,6 +15,7 @@ Name the trust boundaries the change touches (input source, privilege, reachable
 
 ## Authorization
 
+- Do not authorize sensitive actions from an inbound sender address or passing SPF, DKIM, DMARC, or ARC results alone. Confirm the request through an independently authenticated channel already bound to the account.
 - An OIDC ID token is not an API bearer token, and an access token is not proof of user identity. Validate signature, issuer, audience, and expiry, plus `nonce` on ID tokens.
 - Where a one-time link carries a reset, login, or invite token, serve its landing page with `Referrer-Policy: no-referrer` and no third-party scripts, and redirect to a URL without the token once it is read.
 - A validation layer that returns success without an authorization check is a bypass. Authorization runs first and fails closed, including when the check throws, times out, lacks configuration, or has nothing to check: `all()` over an empty list of rules is true.
@@ -26,4 +27,5 @@ Name the trust boundaries the change touches (input source, privilege, reachable
 - Do not reflect an unvalidated `Origin` header (or a loose suffix or regex match) in CORS responses with credentials. Keep CSRF protection on every state-changing route that browsers authenticate automatically; exempt only webhooks that verify a signature.
 - Authorize the resource and operation before signing a proxy request. Build signed parameters from an explicit allowlist and reject unauthorized response-header overrides. Include permitted response variations in the shared cache key or disable shared caching for them.
 - Bind development servers to loopback by default; where remote access is needed, restrict who can connect and keep host and origin checks enabled.
+- Authenticate update metadata against a trusted root independent of the download server, verify every installed payload (including scripts) against its authorized digest or signature, reject unauthorized rollback, expired metadata, and verification failures, and isolate signing authority from distribution.
 - Secrets do not go in command arguments (visible in process lists), and `set -x` stays off around them.

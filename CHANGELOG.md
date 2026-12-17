@@ -1,5 +1,26 @@
 # Changelog
 
+## 9.4.0 - 2026-12-17
+
+### Added
+
+- `mpa-ci-pipeline`: checking effective branch protection and bypass rules per actor and tracing triggered workflows; treating job logs as a disclosure channel even with restricted egress, requiring independent review of pipeline scripts and redaction changes, and checking log readership.
+- `mpa-incident`: treating secrets exposed to unauthorized readers as compromised even after deletion, containing exposed credentials promptly, and securing compromised stores and issuers before rotating dependent credentials.
+- `mpa-infrastructure-as-code`: tracing transitive workload-identity impersonation, credential-issuance, group, and cross-account paths and scoping required delegation to named identities.
+- `mpa-kubernetes`: preventing workloads from taking node credentials through cloud instance metadata (on EC2, IMDSv2 with hop limit 1 where workloads do not need IMDS, restricting `hostNetwork` separately, scoping workload identities, and checking node dependencies before disabling metadata).
+- `mpa-php`: binding MySQL SQL values with an explicit connection charset (`utf8mb4`), native prepared statements (`mysqli` or `PDO::ATTR_EMULATE_PREPARES => false` checking fallback), and updating external `libmysqlclient` separately; keeping request data out of `mail()`'s fifth argument and shell escaping in favour of `proc_open()` with an argument array (with Windows argument-parsing and batch-file caveats); and restricting `pm.status_path` while replacing or removing separately deployed `status.html` copies and treating status values as untrusted text.
+- `mpa-secure-coding`: not authorizing sensitive actions from inbound sender addresses or passing SPF/DKIM/DMARC/ARC results alone; authenticating update metadata against an independent trusted root, verifying payloads against digests or signatures, rejecting unauthorized rollbacks and expired metadata, and isolating signing authority from distribution.
+- `mpa-wordpress`: avoiding the dashboard and deploying a verified fixed package when plugin admin notices may contain injected scripts (using WP-CLI only when loaded code, including must-use plugins and drop-ins, is trusted), following `mpa-incident` and inspecting files and the database for persistence.
+
+### Changed
+
+- The stack skills cover PHP 8.6.1 and OpenTofu 1.13.12. `mpa-infrastructure-as-code` also links the official OpenTofu GitHub releases page in its coverage line. The other versions on the coverage lines are unchanged.
+
+### Security
+
+- `mpa-php`: the releases to require are 8.6.1, 8.5.14, 8.4.29, 8.3.38, and 8.2.37, addressing five critical flaws (including mysqlnd `gb18030` escaping CVE-2026-151070, legacy-charset shell escaping CVE-2026-128988, in-process Apache `mod_php` memory safety CVE-2026-151113 and CVE-2026-150630, and shared-OPcache JIT memory corruption CVE-2026-150691), plus PHP-FPM sample `status.html` XSS (CVE-2026-150387) and unbounded `DateTimeZone::getTransitions()` loops (CVE-2026-150739).
+- `mpa-infrastructure-as-code`: the OpenTofu releases to require are 1.13.12 and 1.12.14 (or newer on the same branch), restricting remotely installed module packages during early evaluation to reading within their own package and disabling `fileset()` there (GHSA-6v8p-grxf-g7q5), alongside `go-getter` and Go security fixes.
+
 ## 9.3.0 - 2026-12-16
 
 ### Added

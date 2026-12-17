@@ -5,7 +5,7 @@ description: "Terraform and OpenTofu release changes through Terraform 1.17 and 
 
 # Infrastructure as code
 
-Current to Terraform 1.17.3 and OpenTofu 1.13.11. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://developer.hashicorp.com/terraform/language/upgrade-guides, https://opentofu.org/blog/) before relying on this file.
+Current to Terraform 1.17.3 and OpenTofu 1.13.12. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://developer.hashicorp.com/terraform/language/upgrade-guides, https://opentofu.org/blog/, https://github.com/opentofu/opentofu/releases) before relying on this file.
 
 ## What a command does
 
@@ -29,5 +29,7 @@ Current to Terraform 1.17.3 and OpenTofu 1.13.11. The entries are the changes th
 - State files, saved plans, previews, and stack exports hold secrets and resource attributes; keep them out of source control and public artifacts.
 - `sensitive` only redacts display; Terraform and OpenTofu still store the value in plain text in state and plan files, so protect the state with backend access control and with encryption at rest or OpenTofu state encryption (1.7+). Ephemeral values (Terraform 1.10+, OpenTofu 1.11+) and write-only arguments (Terraform 1.11+, OpenTofu 1.11+) stay out of state and plans, with two exceptions: OpenTofu 1.11 writes ephemeral resources into a saved plan (1.12 does not), and a `store` block in `terraform_data` (Terraform 1.16+) copies its input into state on purpose. Check logs and command output separately.
 - The deployment identity does not need every permission the tool can grant, and neither do the resources it creates.
+- Trace which other identities a workload can impersonate, issue credentials for, or control through group membership and cross-account roles; remove unnecessary paths to higher privileges and restrict required delegation to named identities and scopes.
+- Require OpenTofu 1.13.12 or 1.12.14 or newer on the same branch. During early evaluation, modules in remotely installed packages can read files only within their own package, and `fileset()` is disabled there (GHSA-6v8p-grxf-g7q5). Normal evaluation remains unrestricted by this fix, so review fetched modules before `tofu plan`. These releases also include `go-getter` and Go security fixes.
 - OpenTofu 1.13.11 and 1.12.13 check the bastion of a provisioner's `ssh` connection against `bastion_host_key`; before, `host_key` was used for the bastion in its place. A connection with a bastion that sets only `host_key` needs `bastion_host_key` with the same value before the upgrade.
 - Module and provider installation trusts the registries and git hosts it contacts. Fixes for hostile ones: Terraform 1.16.6 and 1.17.0 (CVE-2026-78669, HTTP/2 resource exhaustion); OpenTofu 1.12.3 (a crafted git address reads an arbitrary file), 1.12.6 (credentials resent to the target of a redirect from an OCI registry), and 1.12.8 and 1.13.2 (CPU exhaustion during `tofu init`).
