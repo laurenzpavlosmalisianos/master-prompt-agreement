@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.6.0 - 2026-12-18
+
+### Added
+
+- `mpa-swift`: the Model Context Protocol Swift SDK 1.0.0 (toolchain and platform minimums, the 0.12 names that 1.0.0 removes and their replacements, handler-side checks of argument bounds that the SDK does not enforce, the tightened sampling, OAuth, and redirect defaults of `HTTPClientTransport` and `Client`, and `isStrict` and stateless-transport limits for `initialize`-based clients).
+
+### Changed
+
+- The stack skills cover the Model Context Protocol Swift SDK 1.0.0, linked in the `mpa-swift` coverage line. The other versions on the coverage lines are unchanged.
+
 ## 9.5.0 - 2026-12-17
 
 ### Changed
