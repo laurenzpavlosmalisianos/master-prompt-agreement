@@ -1,5 +1,11 @@
 # Changelog
 
+## 9.8.0 - 2026-12-21
+
+### Added
+
+- `mpa-dependency-change`: comparing the agent's user-level and project-level settings and instruction files before and after installing an agent plugin, skill, or tool server, and keeping only the instructions, permissions, and hooks you would have added by hand; checking from the schema which fields a code-indexing tool stores in a shared or hosted index, counting comments, docstrings, signatures, and file paths as source text.
+
 ## 9.5.0 - 2026-12-17
 
 ### Changed
