@@ -5,7 +5,7 @@ description: "Hugo release changes through v0.172 and checks that are easy to mi
 
 # Hugo
 
-Current to Hugo v0.172.3. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than v0.172.3, read the release notes (https://gohugo.io/news/) before relying on this file.
+Current to Hugo v0.172.4. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than v0.172.4, read the release notes (https://gohugo.io/news/) before relying on this file.
 
 ## Templates and build behaviour
 
@@ -33,3 +33,4 @@ Current to Hugo v0.172.3. The entries are the changes that are easy to miss, not
 - On v0.166+, keep the default `security.http.urls` where `resources.GetRemote` runs. The default allows `http` and `https` hosts that start with a letter or digit and denies numeric hosts, `localhost`, and URLs with user info; Hugo also rejects hosts that resolve to private, loopback, or metadata addresses, and an override of `urls` or `http.proxyFromEnvironment = true` turns that check off. On older pins (before v0.161 the default allows every URL), or where an override is needed, list only exact, anchored hosts.
 - From v0.170, a command-line flag overrides the matching `HUGO_` environment variable, which overrides the configuration file. v0.168 ignores `module.replacements` set in a theme, and v0.170.0 confines vendored module paths to `_vendor`, a security fix.
 - Verify `baseURL` (from v0.167 an unset one defaults to a placeholder on example.org), multilingual URLs, and enabled output formats against canonical, sitemap, and redirect expectations. From v0.171 `#` is stripped from published paths, and `--printPathWarnings` also reports an alias that overwrites a page. v0.172.0 deprecates `disableDefaultLanguageRedirect`.
+- When upgrading to v0.172.4, build with a non-root `baseURL` and check generated redirects. `.Aliases` includes the site path, so remove any template prefix that adds it a second time.

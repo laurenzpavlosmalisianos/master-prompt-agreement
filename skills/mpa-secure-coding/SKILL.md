@@ -10,7 +10,8 @@ Name the trust boundaries the change touches (input source, privilege, reachable
 ## Input and interpretation
 
 - For files and embedded databases, open through handle-relative APIs and authorize the opened handle. Checking a path and then reopening it leaves a race.
-- Reject CR and LF in single-line command and header fields (SMTP, HTTP headers, IMAP), including names, keywords, and greetings. Use protocol framing for multiline data and escape record delimiters in logs.
+- Reject CR and LF individually in single-line commands and header fields, including names, keywords, and greetings. Some HTTP/1 recipients accept a bare LF as a line break. Injected response headers can change cookies, caching, or browser security policy without running script. Use protocol framing for multiline data and escape record delimiters in logs.
+- Apply security checks to the same parsed values the handler uses. Compare HTTP field names and media type and subtype tokens case-insensitively, preserve case-sensitive parameter values, and reject ambiguous input that the checking and handling layers interpret differently.
 - Every nested parser reads a command string again: `ssh host cmd`, `sudo sh -c`, `su -c`, cron lines, Makefile recipes, CI fields. Pass data as arguments, standard input, files, or environment variables instead of interpolating it into command strings.
 
 ## Authorization
@@ -26,6 +27,8 @@ Name the trust boundaries the change touches (input source, privilege, reachable
 - Set limits before exposing an expensive operation (page size, payload, query complexity or depth, rate, concurrency, paid-API spend per principal) and rate-limit login, password reset, and second-factor endpoints.
 - Do not reflect an unvalidated `Origin` header (or a loose suffix or regex match) in CORS responses with credentials. Keep CSRF protection on every state-changing route that browsers authenticate automatically; exempt only webhooks that verify a signature.
 - Authorize the resource and operation before signing a proxy request. Build signed parameters from an explicit allowlist and reject unauthorized response-header overrides. Include permitted response variations in the shared cache key or disable shared caching for them.
+- Validate server-side request destinations, including webhook URLs, OAuth and OpenID discovery URLs, and every endpoint obtained from metadata. Restrict schemes, hosts, and ports. Block loopback, private, link-local, reserved, and metadata destinations over IPv4 and IPv6 unless an internal destination is explicitly authorized.
+- Enforce the address check at connection time, using an approved address or an egress proxy that applies the policy. Preserve the hostname for TLS verification and SNI. Disable redirects or validate each hop again and prevent credentials from crossing origins.
 - Bind development servers to loopback by default; where remote access is needed, restrict who can connect and keep host and origin checks enabled.
 - Authenticate update metadata against a trusted root independent of the download server, verify every installed payload (including scripts) against its authorized digest or signature, reject unauthorized rollback, expired metadata, and verification failures, and isolate signing authority from distribution.
 - Secrets do not go in command arguments (visible in process lists), and `set -x` stays off around them.

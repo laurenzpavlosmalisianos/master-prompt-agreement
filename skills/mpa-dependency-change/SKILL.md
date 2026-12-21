@@ -11,6 +11,8 @@ If a suspicious package, install hook, or suggested recovery command has already
 
 - Confirm the package exists under that exact name, scope, and registry. Models produce plausible package names that do not exist, and attackers register them; do not resolve a missing import by installing the closest-looking name.
 - Editor extensions and agent plugins, skills, and tool servers are dependencies with broad access: pin versions, turn off unreviewed auto-update, and read activation scripts and bundled binaries.
+- Before installing or upgrading an agent plugin, skill, or tool server, inspect the changes it proposes to user-level and project-level instructions, settings, permissions, and hooks. Compare both scopes afterwards, before starting the agent. Remove unapproved changes and grant only the tools and scope needed.
+- Before sharing a code index, check the effective configuration, upload path, and stored fields. Disabling whole-file storage can still leave docstrings, signatures, decorators, and file paths in the index. Check who can query it, what reaches a model, and how retained data is removed.
 - With public and private registries together, map each private name to its registry, or use an index policy that fails closed. Public fallback for a private name is the dependency-confusion path.
 - A release that is hours old has had little time for a malicious publish to be noticed. Where the project has a minimum release age, an urgent fix goes through an explicit exception, not around the gate. Quarantine and minimum-release-age settings differ by registry, package manager, and version; check the current official documentation of the one in use before relying on either.
 

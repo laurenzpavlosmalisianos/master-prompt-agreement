@@ -31,7 +31,7 @@ A stack skill, whose row says "release changes", holds the current state of its 
 | `mpa-javascript-typescript` | languages | TypeScript and Node.js release changes and checks |
 | `mpa-go` | languages | Go release changes and checks |
 | `mpa-rust` | languages | Rust and Cargo release changes and checks |
-| `mpa-swift` | languages | Swift release changes and checks |
+| `mpa-swift` | languages | Swift and Model Context Protocol Swift SDK release changes and checks |
 | `mpa-php` | languages | PHP and Laravel release changes and checks |
 | `mpa-hugo` | platforms | Hugo release changes and checks |
 | `mpa-wordpress` | platforms | WordPress release changes and checks |

@@ -1,5 +1,24 @@
 # Changelog
 
+## 9.6.0 - 2026-12-21
+
+### Added
+
+- `mpa-swift`: Model Context Protocol Swift SDK 1.0.0 coverage, including platform requirements, migration from 0.12, schema validation, client and server defaults, request-state protection, and tool approval.
+- `mpa-dependency-change`: checks for agent configuration changes during installation and upgrades, and for data disclosed by shared code indexes.
+- `mpa-ci-pipeline`: checks for untrusted install and preview builds, failure-path outputs, and effective approval controls for signing and publishing.
+- `mpa-secure-coding`: checks for protocol parsing differences (bare CR/LF and case-insensitive token vs case-sensitive parameter handling) and server-side requests to discovered or externally supplied destinations.
+- `mpa-seo`: checks for crawler access, alternate representations, cache separation, publication dates, generated content, and measurements of search visibility.
+
+### Changed
+
+- The stack skills cover Model Context Protocol Swift SDK 1.0.0 (added to `mpa-swift` and `skills/README.md`), Hugo v0.172.4, and Gateway API v1.7.1. The other versions on the coverage lines are unchanged.
+- `mpa-hugo`: checks redirect paths when upgrading sites with a non-root `baseURL`.
+
+### Security
+
+- `mpa-kubernetes`: covers Gateway API v1.7.1 protections for Experimental `ExternalAuth` response headers and forwarded request bodies.
+
 ## 9.5.0 - 2026-12-17
 
 ### Changed

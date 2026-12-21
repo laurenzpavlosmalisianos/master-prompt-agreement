@@ -5,7 +5,7 @@ description: "Kubernetes and Gateway API release changes through Kubernetes 1.38
 
 # Kubernetes
 
-Current to Kubernetes 1.38.0 and Gateway API v1.7.0. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
+Current to Kubernetes 1.38.0 and Gateway API v1.7.1. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://github.com/kubernetes/kubernetes/tree/master/CHANGELOG, https://github.com/kubernetes-sigs/gateway-api/releases) before relying on this file.
 
 ## Manifests
 
@@ -47,6 +47,8 @@ The kubelet and kube-proxy may stay up to three minor versions behind the API se
 - 1.34: Service `trafficDistribution: PreferClose` is deprecated; `PreferSameZone` means the same, and `PreferSameNode` is new. A Pod that sets `host` in a probe or a lifecycle handler no longer meets the Baseline Pod Security standard, and so not Restricted either. Dynamic Resource Allocation is stable in `resource.k8s.io/v1`.
 - 1.33: the `v1` Endpoints API is deprecated and warns on every read and write; use EndpointSlices. The annotation `service.kubernetes.io/topology-mode` is deprecated in favour of `trafficDistribution`. Sidecars are stable as init containers with `restartPolicy: Always`.
 - No beta or stable API version stops being served in 1.33 to 1.37; alpha versions do.
+- Gateway API 1.7.1, Experimental `ExternalAuth`: for HTTP authorization, an empty `http.allowedResponseHeaders` copies no authorization-response headers into the backend request. List only the headers the backend needs. Reject control and routing headers in that list, and verify that the implementation also rejects headers named by the authorization response's `Connection` field.
+- Gateway API 1.7.1 requires HTTP 413 when a request body exceeds a positive `forwardBody.maxSize`; an unset or zero limit disables body forwarding. Check existing filters, the installed Experimental CRDs and `external-auth-headers.gateway.networking.k8s.io` ValidatingAdmissionPolicy and binding, and the controller's behaviour before relying on these protections.
 - Gateway API 1.7: HTTPRoute `retry` (`codes`, `attempts`, `backoff`) is in the Standard channel; `attempts` defaults to 1, and 0 turns retries off. Rule names must be unique within an HTTPRoute or GRPCRoute.
 - Gateway API 1.6: TCPRoute and UDPRoute are `v1`, and their `v1alpha2` versions are deprecated.
 - Gateway API 1.5: the HTTPRoute CORS filter is in the Standard channel. The ValidatingAdmissionPolicy `safe-upgrades.gateway.networking.k8s.io` refuses experimental CRDs on top of Standard ones and a downgrade below 1.5; delete it first when either is intended.
