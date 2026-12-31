@@ -11,6 +11,7 @@ Cleaning up first destroys evidence and can widen the damage. Until the user say
 
 - Keep timestamped notes in UTC that separate confirmed facts, hypotheses, actions taken, and gaps.
 - Prefer reversible isolation and quarantine to deletion.
+- Export short-retention identity, sign-in, and CI logs before retention windows expire, and preserve local package caches or artifacts during an upstream registry compromise instead of re-downloading from the compromised registry.
 
 ## Leaked or committed secret
 
@@ -19,7 +20,7 @@ Cleaning up first destroys evidence and can widen the damage. Until the user say
 
 ## Code may have run on a workstation or runner
 
-- Password resets and reimaging do not invalidate certificates or tickets that were already issued. Those need revocation of their own.
+- Password resets, software patches, and reimaging do not remove persistence or invalidate derived credentials; audit and revoke issued certificates, tickets, long-lived app passwords, OAuth grants, API keys, and rogue client secrets or certificates added to other applications or service principals. Prefer disabling compromised service principals over deleting them so audit trails stay intact.
 - Some payloads react destructively to revocation or loss of network. Snapshot first where possible, suspend processes in preference to killing them, and revoke from a clean device.
 
 ## Data loss or a destructive mistake

@@ -1,5 +1,33 @@
 # Changelog
 
+## 9.7.0 - 2026-12-31
+
+### Added
+
+- `mpa-agent-inputs`: checks for immediate setup or diagnostic scripts in skills or documents, symbolic links in cloned repositories, and loopback-bound local MCP or tool HTTP servers.
+- `mpa-ci-pipeline`: scoping repository and organization secrets to protected environments (separate from read-only workflow tokens and preview-build credentials), keeping approval gates with OIDC federation and trusted publishing, treating self-hosted runner registration and runner-group assignment as a secret boundary, and isolating untrusted import, documentation, and validation workers.
+- `mpa-dependency-change`: vetting plugins and skills beyond directory rankings, install counts, and scanner badges; noting non-CVE advisories (vendor, GHSA, OVE), unpublished source fixes, and silent audit downgrades; and inspecting suspect installed packages statically without importing or executing them.
+- `mpa-external-contribution`: leads for stealthy backdoors (unexplained encoded literals or opaque hashes in error strings or fixtures, unexpected reads or execution from shared temporary paths, and unrelated silencing of logging, error reporting, or checks).
+- `mpa-github-actions`: notes on same-repository branch pull requests and `permissions: contents: read` scope paired with Actions Policies, GitHub Apps workload federation (public preview) for private organization-owned apps, and workflow-log secret scanning caveats.
+- `mpa-incident`: exporting short-retention identity, sign-in, and CI logs early, preserving local package caches during upstream registry compromises, auditing and revoking derived credentials and rogue app secrets or certificates, and disabling compromised service principals rather than deleting them.
+- `mpa-secure-coding`: fail-closed canonical path containment with separator boundaries, rejecting NUL bytes in identifiers, paths, and auth inputs, treating untrusted document/schema processors and ML model packages as code execution with scan-to-load integrity, binding multi-step and brokered auth sessions to the principal, domain-separating HMACs and signatures, keeping `Host`, `Origin`, and auth checks on loopback servers, and keeping secrets out of error output and readable logs.
+- `mpa-web-frontend`: avoiding character or syntax blocklists for XSS in favour of context-aware encoding, parser-based sanitizers, nonce- or hash-based CSP, and Trusted Types, and isolating sensitive inputs with SRI and `script-src` without relying on `connect-src` alone against exfiltration.
+
+### Changed
+
+- The stack skills cover OpenSSH 10.7 (portable 10.7p1 and 10.7p2), OpenTofu 1.13.14, Hugo v0.173.2, Laravel 13.50.0, and Rust 1.101.0 and Cargo 1.101. The other versions on the coverage lines are unchanged.
+- `mpa-cryptography`: updates OpenSSH 10.7 defaults (`ssh-keygen` ECDSA P-384, `ssh-mldsa87-p384`, `sk-ecdsa-sha2-nistp384`, PQ hybrid signature and P-384/P-521 non-PQ KEX preference) and breaking/hardening changes (`RequiredRSASize` on CA keys, algorithm allowlist erroring, `--with-experimental-ldns`, `%C`/`%j` `ControlPath` hash changes, `sftp-server` Linux `procfs` refusal, forwarded `ssh-agent` FIDO/PKCS#11 defaults, `ssh-keyscan -O json`), and notes Microsoft Edge (including WebView2) alongside Chrome for publicly trusted ECDSA P-256 CA distrust (checking public keys rather than signature algorithms).
+- `mpa-hugo`: adds v0.173.0 changes (`errorf`/`erroridf` stopping execution, invalid `permalinks` `kind` failing builds, `translationKey`/`Page.TranslationKey` and `imaging.exif` deprecations) and deprecates root `enableInlineShortcodes` in v0.173.2.
+- `mpa-php`: marks PHP 8.2 as end of life (8.2.37 was its final release) and adds Laravel 13.49.0 and 13.50.0 changes (including removal of `updateReturning()` from the Eloquent builder).
+- `mpa-rust`: adds Cargo 1.101 (`profile.<name>.trim-paths`, `build.profile`, `install.profile`, `OUT_DIR` not leaking into `cargo run`, default `git` CLI fetches) and Rust 1.101 compatibility notes (`#[cfg]` on expressions, match-guard/nested-slice mutation, ZST C ABI compatibility, `std::vec::from_elem` deprecation, ambiguous tool-attribute vs attribute-macro names).
+
+### Security
+
+- `mpa-cryptography`: requires OpenSSH 10.7 (10.7p1 and 10.7p2) for the `-O proxy` client use-after-free, Kerberos ticket substitution, RSA/SHA-1 `SSH_BUG_SIGTYPE` bypass, and portable non-NULL password salt enforcement in `sys_auth_passwd()`.
+- `mpa-hugo`: requires v0.173.2 or newer for sites building untrusted content, themes, or modules, covering v0.173.0 (GHSA-c5wr-hxc2-hqgj, GHSA-g5m6-2h97-7v27, GHSA-mgh4-2rw2-86rq, GHSA-xfhm-73hr-rg9c), v0.173.1 (`reflect` types, translation `call`, theme/per-language config and nested cache restrictions), and v0.173.2 (ESBuild input source-map read confinement and blocking themes from setting `enableInlineShortcodes`).
+- `mpa-infrastructure-as-code`: raises the required OpenTofu releases to 1.13.14 and 1.12.16 (or newer on the same branch) for symlink and path bypasses during early evaluation in remote modules (GHSA-3mc8-9hxh-qf8w in 1.13.13/1.12.15 and GHSA-9jm2-7fph-28cr in 1.13.14/1.12.16).
+- `mpa-php`: covers Laravel 13.49.0 and 13.50.0 security fixes (raw single numeric signed URL `expires`, remember-cookie password hash in session, encrypted `ShouldBeEncrypted` queued broadcasts, hidden class names in production JSON `404` responses, non-empty input/file validation collisions, `@class`/`@style`/`@method` and mail subcopy escaping, CSRF `except`/CORS query-string matching, `URL::current()` leading slashes, and literal `Str::isUrl()` protocol matching).
+
 ## 9.6.0 - 2026-12-21
 
 ### Added

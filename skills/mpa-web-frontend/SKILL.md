@@ -30,3 +30,5 @@ Where a standards, ARIA, or browser-support detail decides something, check the 
 
 - Signing keys and long-lived credentials do not go in `localStorage`, `sessionStorage`, IndexedDB, or cookies readable by script.
 - Do not remove an existing `rel` on `target="_blank"` links; add `noreferrer` only to suppress the referrer on purpose.
+- Do not rely on character or syntax blocklists (regex or WAF filters) to prevent XSS, because compact payloads run without spaces, quotes, or parentheses; use context-aware output encoding, a parser-based HTML sanitizer for allowed markup, strict nonce- or hash-based CSP, and Trusted Types where supported.
+- On pages that collect payment or authentication credentials, isolate sensitive inputs (for example in hosted payment frames), enforce strict `script-src` and Subresource Integrity for third-party scripts, and do not assume `connect-src` alone stops a compromised script from exfiltrating data (for example over WebRTC data channels).
