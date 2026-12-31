@@ -5,12 +5,13 @@ description: "Post-quantum and TLS changes through OpenSSL 4.1 and OpenSSH 10.7 
 
 # Cryptography
 
-Current to FIPS 203, 204, and 205, OpenSSL 4.1.1, OpenSSH 10.7 (portable 10.7p1 and 10.7p2), and Chrome Root Program Policy 1.8. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://csrc.nist.gov/projects/post-quantum-cryptography, https://openssl-library.org/news/timeline/, https://www.openssh.org/releasenotes.html, https://googlechrome.github.io/chromerootprogram/, https://blog.google/security/rss/) before relying on this file.
+Current to FIPS 203, 204, and 205, OpenSSL 4.1.1, OpenSSH 10.7 (portable 10.7p1 and 10.7p2), and Chrome Root Program Policy 1.8. The entries are the changes that are easy to miss, not the full release notes: for a change they do not mention, and for anything newer than those versions, read the release notes (https://csrc.nist.gov/projects/post-quantum-cryptography, https://csrc.nist.gov/projects/crypto-transitions/timelines, https://openssl-library.org/news/timeline/, https://www.openssh.org/releasenotes.html, https://googlechrome.github.io/chromerootprogram/, https://blog.google/security/rss/) before relying on this file.
 
 ## What to use
 
 - Key exchange: a post-quantum hybrid, `X25519MLKEM768` in TLS 1.3 and `mlkem768x25519-sha256` in SSH. Traffic recorded today can be decrypted once a quantum computer breaks its key exchange, so key exchange moves first.
 - Signatures that have to resist a quantum computer: ML-DSA, or the hash-based SLH-DSA. Public authorities issue no post-quantum certificates yet (the planned form is Merkle Tree Certificates): do not wait for them.
+- Do not choose standalone elliptic curves smaller than 384 bits (such as P-256, Ed25519, and P-224) or binary curves for new keys, signatures, or key establishment: NIST's revised transition guidelines (superseding SP 800-131A and IR 8547) deprecate or disallow them now, and disallow DSA and finite-field Diffie-Hellman or MQV with FIPS 186-type parameters (such as IKE groups 22, 23, and 24). Where post-quantum cryptography is not yet available, use NIST-approved interim classical parameters (P-384, P-521, Ed448 for signatures, or RSA and safe-prime Diffie-Hellman from 2048 bits; CNSA 1.0 for national security systems). A classical scheme may still serve as one component of an approved post-quantum hybrid key exchange or dual signature.
 - Take the algorithms from the runtime or its cryptographic library (OpenSSL 3.5 or newer), not from a hand-written or unreviewed package. Falcon and HQC are not final standards.
 - Symmetric ciphers and hashes with at least 128 bits of security need no replacement; CNSA asks for AES-256 and SHA-384 or SHA-512.
 - Store an algorithm identifier with every key, ciphertext, and signature, and read the choice from configuration, so that the next change is not a format migration.
@@ -27,6 +28,8 @@ The NSA's advisory on moving to post-quantum cryptography puts six actions in th
 6. For what cannot be upgraded, write a mitigation plan (CNSA 1.0 in the meantime), isolate the system, and detect weak cryptography in live traffic; the findings drive the next fixes and show whether a change worked.
 
 What a step cannot fix goes into the mitigation plan of step 6.
+
+Urgency and prioritization (ODNI, ONCD, NSA, CISA, and NIST joint guidance): mitigate DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23, and 24), and elliptic-curve pairing-based cryptography immediately by updating or reconfiguring to approved cryptography, applying compensating controls that eliminate adversary exposure, or adding protective layers until upgraded. Accelerate migration off prime-field elliptic curves other than P-384 or P-521 (such as ECDH P-256, ECDSA P-256, and Ed25519) to NIST post-quantum standards, or to approved interim algorithms where post-quantum implementations are not yet possible. Prioritize high-value assets and related systems when algorithm risk and exposure match, accounting for algorithm brittleness, long-term data confidentiality, keys underpinning trust infrastructure and authentication, exposure (internet-facing versus internal), and time to transition.
 
 CNSA 2.0 (national security systems): ML-KEM-1024, ML-DSA-87, AES-256, SHA-384 or SHA-512, and LMS or XMSS for firmware and software signing. CNSA 1.0, the classical fallback: P-384, RSA and Diffie-Hellman from 3072 bits, AES-256, SHA-384.
 

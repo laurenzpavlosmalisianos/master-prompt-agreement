@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.8.0 - 2026-12-31
+
+### Changed
+
+- `mpa-cryptography`: links NIST's live Cryptographic Algorithm Transition Timelines page in its coverage line (the covered versions on all stack skills are unchanged).
+
+### Security
+
+- `mpa-cryptography`: covers the ODNI/ONCD/NSA/CISA/NIST follow-up joint statement on post-quantum cryptography and NIST's revised transition guidelines (superseding SP 800-131A and IR 8547), including general deprecation of standalone elliptic curves smaller than 384 bits (such as P-256 and Ed25519) and binary curves, disallowance of DSA and FIPS 186-type finite-field Diffie-Hellman/MQV parameters (such as IKE groups 22, 23, and 24), interim classical fallbacks and hybrid/dual-signature exceptions, two-tier urgency triage, and expanded migration prioritization criteria.
+
 ## 9.7.0 - 2026-12-31
 
 ### Added
