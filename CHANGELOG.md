@@ -1,5 +1,30 @@
 # Changelog
 
+## 9.7.0 - 2026-12-31
+
+### Added
+
+- `mpa-agent-inputs`, `mpa-dependency-change`, and `mpa-external-contribution`: cover commands disguised as setup instructions, workspace escapes, inspection of distributed tools and suspect packages, advisory coverage, and suspicious changes in external contributions.
+- `mpa-ci-pipeline`: covers protected credentials, trusted publishing, self-hosted runner administration, and isolated build and validation workers.
+- `mpa-github-actions`: covers same-repository pull requests, GitHub Apps workload federation in public preview, and workflow-log secret scanning limits.
+- `mpa-incident`: covers short-retention evidence, package caches, and credentials that can survive initial remediation.
+- `mpa-secure-coding` and `mpa-web-frontend`: cover filesystem containment, untrusted processors and model packages, authentication transactions, signed message purposes, local HTTP servers, credential disclosure, and sensitive browser inputs.
+
+### Changed
+
+- The stack skills cover OpenSSH 10.7 (portable 10.7p1 and 10.7p2), OpenTofu 1.13.14, Hugo v0.174.0, Laravel 13.50.0, and Rust 1.101.0 and Cargo 1.101. `mpa-hugo` also links the official Hugo GitHub releases page in its coverage line. The other versions on the coverage lines are unchanged.
+- `mpa-cryptography`: covers OpenSSH key and configuration changes and certificate-path checks for Chrome, Microsoft Edge, and WebView2.
+- `mpa-hugo`: covers shortcode placement, page matchers, content adapters, translation paths, template errors, search, and cache behaviour.
+- `mpa-php`: removes PHP 8.2 from the supported deployment branches and covers Laravel 13.49.0 and 13.50.0 compatibility changes.
+- `mpa-rust`: covers Cargo's Git fetches, path remapping, profile defaults, and runtime environment, and Rust's language and ABI compatibility changes.
+
+### Security
+
+- `mpa-cryptography`: requires OpenSSH 10.7 or equivalent vendor fixes for client multiplexing, Kerberos authentication, DNS host-key verification, and signature restrictions.
+- `mpa-hugo`: requires v0.174.0 for untrusted content, themes, or modules following fixes to shortcode handling, template restrictions, module operations, and filesystem access.
+- `mpa-infrastructure-as-code`: requires OpenTofu 1.13.14 or 1.12.16, or newer patches on those branches, following two bypasses of remote-module filesystem restrictions.
+- `mpa-php`: covers Laravel signed URLs, upload validation, remembered logins, queued broadcasts, Blade attribute escaping, and request path exclusions.
+
 ## 9.6.0 - 2026-12-21
 
 ### Added

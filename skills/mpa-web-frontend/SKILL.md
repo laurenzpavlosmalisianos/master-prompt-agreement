@@ -30,3 +30,5 @@ Where a standards, ARIA, or browser-support detail decides something, check the 
 
 - Signing keys and long-lived credentials do not go in `localStorage`, `sessionStorage`, IndexedDB, or cookies readable by script.
 - Do not remove an existing `rel` on `target="_blank"` links; add `noreferrer` only to suppress the referrer on purpose.
+- Use text-only DOM sinks for text, encode values for their insertion context, and sanitize permitted HTML with a maintained parser-based sanitizer; character blocklists miss valid executable syntax. Add a nonce- or hash-based CSP and enforce Trusted Types with reviewed policies where supported.
+- Minimize third-party code on payment and authentication pages and isolate sensitive fields in a separate trusted origin where feasible. Restrict `script-src` and use Subresource Integrity for stable external scripts with suitable CORS support; a compromised script can disclose data through channels outside `connect-src`.
