@@ -1,5 +1,20 @@
 # Changelog
 
+## 9.9.0 - 2027-01-01
+
+### Added
+
+- `mpa-ci-pipeline` and `mpa-secure-coding`: cover argument, whitespace, and pathspec-glob injection in CLI tools, unreviewed auto-signing and runtime self-updates in CI, and keeping integration credentials out of plain workflow fields and URLs in favor of dedicated stores and federated identities.
+- `mpa-data-privacy`: covers treating metadata, URLs, workspace diffs, and untracked files as sensitive in telemetry and analytics pipelines, and enforcing opt-outs through one centralized gate across client surfaces.
+- `mpa-delegation` and `mpa-security-audit`: cover unattended continuation loops, verifying agent scope compliance from independent logs rather than self-reports, and enforcing automated testing rules of engagement in external controls.
+- `mpa-dependency-change` and `mpa-incident`: cover self-asserted registry metadata, delayed or no-install-script runtime payloads, tool-runtime reachability, ephemeral launcher caches, non-interactive and vendor-held credentials, and preserving CI run metadata before log deletion.
+- `mpa-github-actions`: covers `actions/checkout` token persistence defaults and setting `persist-credentials: false` when later steps do not push or fetch privately.
+- `mpa-infrastructure-as-code`: covers isolating public demo and staging environments from production networks, credentials, and backups.
+
+### Changed
+
+- `docs/runtimes.md`: covers Claude Code `plan`-mode shell execution, `autoMode.classifyAllShell`, `permissions.blockWritesOutsideWorkingDirectories` (v2.1.314+), and sandbox `auto-allow` behaviour in auto mode (v2.1.345+). The covered versions on all stack skills are unchanged.
+
 ## 9.8.0 - 2026-12-31
 
 ### Changed

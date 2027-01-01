@@ -11,6 +11,7 @@ For an active incident or a suspected compromise, use the `mpa-incident` skill f
 
 - Report only. Propose fixes and tests; edit only when the request includes remediation.
 - Testing that changes state, touches production or third-party systems, generates traffic or cost, or exploits a target needs explicit approval that names targets, exclusions, permitted techniques, accounts, and stop conditions.
+- For automated or agent-driven security testing, enforce rules of engagement in external controls rather than prompt instructions: run against an isolated non-production copy with dedicated test accounts, enforce target allowlists at the network boundary, apply real rate limits and lockouts, block off-limits accounts, and judge compliance from independent logs the agent cannot alter.
 
 ## Where to look
 
