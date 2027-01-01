@@ -14,6 +14,8 @@ This covers handling. Whether processing is lawful is decided by the people acco
 ## Sending data out
 
 - Passing data to a hosted model, browser session, tool server, scanner, analytics service, or outside reviewer is a disclosure—including screenshots, clipboard, uploads, embeddings, and multi-model fan-out.
+- Treat titles, page URLs and query parameters, workspace diffs, unignored untracked files, and free-text configuration fields as sensitive content rather than benign metadata when configuring telemetry, analytics, or fraud-prevention collectors—including third-party collectors routed behind first-party subdomains.
+- Enforce telemetry and privacy opt-outs through one centralized gate across every client surface (CLI, desktop or IDE wrapper, extension, and background worker) so separate feature code paths cannot transmit data after opt-out.
 
 ## Redaction and storage
 
